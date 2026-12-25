@@ -1,0 +1,9 @@
+{
+  "provider": "x",
+  "provider_version": "1",
+  "value": 2.3,
+  "method": "sales",
+  "bucket": "verified",
+  "confidence": "high",
+  "computed_at": "2026-11-02T00:00:00Z"
+}

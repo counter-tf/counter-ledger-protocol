@@ -1,0 +1,41 @@
+{
+  "tradeofferid": "7000000000000000001",
+  "account": "76561190000000004",
+  "partner": "76561190000000003",
+  "state": 2,
+  "is_our_offer": true,
+  "created_at": "2026-11-02T07:00:00Z",
+  "updated_at": "2026-11-02T07:00:00Z",
+  "expires_at": "2026-11-16T07:00:00Z",
+  "items_to_give": [
+    {
+      "appid": 440,
+      "contextid": "2",
+      "assetid": "13000000101",
+      "classid": "2675",
+      "instanceid": "11040578",
+      "amount": "1"
+    }
+  ],
+  "items_to_receive": [
+    {
+      "appid": 440,
+      "contextid": "2",
+      "assetid": "13000000300",
+      "classid": "903",
+      "instanceid": "0",
+      "amount": "1"
+    }
+  ],
+  "priority": "fish",
+  "funding": "underfunded",
+  "bot_mode": "propose",
+  "risk": {
+    "words": "low",
+    "score": 0.04,
+    "bans": [],
+    "account_age_days": 3120,
+    "associations": 0,
+    "read_at": "2026-11-02T07:00:00Z"
+  }
+}

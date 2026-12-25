@@ -1,0 +1,15 @@
+{
+  "id": "con_01JTESTCONSENT0000000000",
+  "kind": "client",
+  "client_id": "cl_example_trade_bot",
+  "client_name": "Example Trade Bot",
+  "scopes": [
+    "inventory:read",
+    "offers"
+  ],
+  "accounts": [
+    "76561190000000004"
+  ],
+  "granted_at": "2026-10-30T18:00:00Z",
+  "terms_version": "clp-consent/1"
+}

@@ -1,0 +1,21 @@
+{
+  "unit_id": "11000000500",
+  "look": {
+    "defindex": 30623,
+    "quality": 5,
+    "effect": 13,
+    "sku": "30623;5;u13"
+  },
+  "acquired_at": "2024-03-01T00:00:00Z",
+  "disposed_at": "2026-09-14T00:00:00Z",
+  "basis": {
+    "keys": "41"
+  },
+  "proceeds": {
+    "keys": "55",
+    "metal_scrap": 18
+  },
+  "gain_keys": "14.04",
+  "era": "active",
+  "basis_kind": "allocated"
+}

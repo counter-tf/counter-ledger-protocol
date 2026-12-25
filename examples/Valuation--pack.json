@@ -1,0 +1,190 @@
+{
+  "id": "val_01JTESTVALUATION00000000",
+  "as_of": "2026-11-02T09:14:07Z",
+  "steamid": "76561190000000002",
+  "inventory": {
+    "seen_at": "2026-11-02T09:14:05Z",
+    "source": "steam_web_api",
+    "stale_after": "2026-11-02T10:14:05Z",
+    "state": "fresh",
+    "checked_at": "2026-11-02T09:14:05Z",
+    "snapshot": 41,
+    "cursor": "c_0000000000123456"
+  },
+  "rates": {
+    "refined_per_key": "60.11",
+    "usd_cents_per_key": 187,
+    "source": "backpack.tf",
+    "at": "2026-11-02T08:00:00Z"
+  },
+  "totals": {
+    "items": 3,
+    "priced": 3,
+    "unpriced": 0,
+    "untradable": 0,
+    "opinion_keys": "3.32",
+    "by_bucket": {
+      "verified": "3.3",
+      "estimated": "0.02"
+    },
+    "facts_last_sale_keys": "2.45",
+    "facts_missing": 2,
+    "basis_keys": "2.5"
+  },
+  "items": [
+    {
+      "asset_id": "14000000020",
+      "quantity": 1,
+      "facts": {
+        "look": {
+          "defindex": 200,
+          "quality": 11,
+          "spells": [
+            "Exorcism"
+          ],
+          "sku": "200;11",
+          "name": "Strange Scattergun"
+        },
+        "tradable": true,
+        "sales": [
+          {
+            "at": "2026-05-02T00:00:00Z",
+            "price": {
+              "keys": "2",
+              "metal_scrap": 9
+            },
+            "verdict": "sale",
+            "source": "backpack.tf listing filled"
+          },
+          {
+            "at": "2026-06-20T00:00:00Z",
+            "price": {
+              "keys": "2",
+              "metal_scrap": 27
+            },
+            "verdict": "sale",
+            "source": "shared ledger deal"
+          }
+        ],
+        "listings": {
+          "asks": 3,
+          "lowest_ask": {
+            "keys": "2",
+            "metal_scrap": 45
+          },
+          "bids": 1,
+          "highest_bid": {
+            "keys": "1",
+            "metal_scrap": 270
+          },
+          "read_at": "2026-11-02T08:00:00Z"
+        },
+        "copies_known": 214,
+        "moved_90d": 6,
+        "sources": [
+          {
+            "source": "backpack.tf",
+            "read_at": "2026-11-02T08:00:00Z"
+          },
+          {
+            "source": "registry",
+            "read_at": "2026-11-02T03:00:00Z"
+          }
+        ]
+      },
+      "opinion": {
+        "provider": "price-assistant",
+        "provider_version": "2026.11.02",
+        "value": "2.3",
+        "low": "2.05",
+        "high": "2.6",
+        "method": "sales",
+        "bucket": "verified",
+        "confidence": "high",
+        "components": [
+          {
+            "label": "settled sales median",
+            "keys": "2.3",
+            "source": "sales",
+            "detail": "2 sellers, 2 buyers, 180 days"
+          }
+        ],
+        "computed_at": "2026-11-02T09:14:07Z",
+        "explain_url": "https://pricer.example/looks/strange-scattergun-exorcism"
+      },
+      "owner_context": {
+        "unit_id": "11500000007",
+        "acquired_at": "2023-11-15T22:13:20Z",
+        "basis": {
+          "keys": "2.5"
+        },
+        "basis_kind": "fact"
+      }
+    },
+    {
+      "asset_id": "13000000101",
+      "quantity": 1,
+      "facts": {
+        "look": {
+          "defindex": 5021,
+          "quality": 6,
+          "sku": "5021;6"
+        },
+        "tradable": true,
+        "sources": [
+          {
+            "source": "definition",
+            "read_at": "2026-11-02T00:00:00Z"
+          }
+        ]
+      },
+      "opinion": {
+        "provider": "price-assistant",
+        "provider_version": "2026.11.02",
+        "value": "1",
+        "method": "baseline",
+        "bucket": "verified",
+        "confidence": "high",
+        "notes": [
+          "the unit of account"
+        ],
+        "computed_at": "2026-11-02T09:14:07Z"
+      }
+    },
+    {
+      "asset_id": "13000000102",
+      "quantity": 1,
+      "facts": {
+        "look": {
+          "defindex": 5002,
+          "quality": 6,
+          "sku": "5002;6"
+        },
+        "tradable": true,
+        "sources": [
+          {
+            "source": "backpack.tf",
+            "read_at": "2026-11-02T08:00:00Z"
+          }
+        ]
+      },
+      "opinion": {
+        "provider": "price-assistant",
+        "provider_version": "2026.11.02",
+        "value": "0.016636",
+        "method": "baseline",
+        "bucket": "estimated",
+        "confidence": "high",
+        "computed_at": "2026-11-02T09:14:07Z"
+      }
+    }
+  ],
+  "providers": [
+    {
+      "provider": "price-assistant",
+      "answered": 3,
+      "latency_ms": 41,
+      "timed_out": 0
+    }
+  ]
+}

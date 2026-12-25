@@ -1,0 +1,8 @@
+{
+  "custody": false,
+  "deals": false,
+  "packs": false,
+  "cash_deals": false,
+  "market": false,
+  "accounts": false
+}

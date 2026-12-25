@@ -1,0 +1,15 @@
+{
+  "v": 1,
+  "kind": "holding",
+  "id": "01JTESTHOLDING000000000000",
+  "rev": 1,
+  "key": "test-2026a",
+  "tier": "ledger_assured",
+  "source": "IEconItems_440/GetPlayerItems",
+  "fetched_at": 1762074845,
+  "issued_at": 1762074900,
+  "backfilled": false,
+  "control": "steam_openid",
+  "n": 8,
+  "root": "0000000000000000000000000000000000000000000000000000000000000000"
+}

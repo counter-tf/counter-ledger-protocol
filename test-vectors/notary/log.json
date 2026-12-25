@@ -1,0 +1,169 @@
+{
+  "about": "Six log records, in order. leaf = SHA-256(0x00 || canonical({statement, sig})); the tree is RFC 9162's. Roots are given at every size so a verifier can test its own tree hash.",
+  "records": [
+    {
+      "index": 0,
+      "kind": "key",
+      "statement": {
+        "v": 1,
+        "kind": "key",
+        "id": "test-2026a",
+        "event": "new",
+        "purpose": "record",
+        "alg": "Ed25519",
+        "public": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg=",
+        "at": 1699990000,
+        "key": "test-2026a"
+      },
+      "sig": "61957c0fd627867915118ebd07cf63a7706f845ae3ec69ba024386d8cedfb44c8eb31b9d36565a6eb7137b74fec29d7e360138af1d253274e503e42d22b4d503",
+      "leaf": "4b0ce456ec044e5e31e75708b6d322394e0ac42e504475123e6112627ed130df"
+    },
+    {
+      "index": 1,
+      "kind": "key",
+      "statement": {
+        "v": 1,
+        "kind": "key",
+        "id": "test-log-2026a",
+        "event": "new",
+        "purpose": "log",
+        "alg": "Ed25519",
+        "public": "Kay64UG8yvCyLhqU000LxzYeUm0L/hLIl5S8kyKWbdc=",
+        "at": 1699990000,
+        "key": "test-log-2026a"
+      },
+      "sig": "6de7700b63ed26411260a0e1ce105de5de4404c1249cec73495f5f1dc36c9d7abff6b084ed475ada5b18ad32aa9bbe04133f489e92e626c54dbebcbfd24a9e0b",
+      "leaf": "184f6fef7b20ab68e553a6e11f8b08859157eaaa647b7d65853e6bfd4e255842"
+    },
+    {
+      "index": 2,
+      "kind": "entry",
+      "statement": {
+        "v": 1,
+        "kind": "entry",
+        "id": "01JTESTVECTOR0000000000000",
+        "rev": 1,
+        "key": "test-2026a",
+        "tier": "ledger_assured",
+        "source": "IEconService/GetTradeHistory",
+        "fetched_at": 1700000100,
+        "issued_at": 1700000200,
+        "backfilled": false,
+        "n": 8,
+        "root": "307639b4caf0b837e7ada2be26c765872c90aeabbcffb9c5fc132335f6326fd2"
+      },
+      "sig": "a2f65ab4e816d5a369a2c50ebbc92551e6d3adfa4031095575568e7a629f244eb36dfefc8ada45d1979de36b9f3cf27a117cc6f298b0a8466acc1abfd3d4a401",
+      "leaf": "596316f01859cfded61b34f04d4c5780f678c910894901ab089d8bf06abbf331"
+    },
+    {
+      "index": 3,
+      "kind": "entry",
+      "statement": {
+        "v": 1,
+        "kind": "entry",
+        "id": "01JTESTVECTOR0000000000001",
+        "rev": 1,
+        "key": "test-2026a",
+        "tier": "ledger_assured",
+        "source": "IEconService/GetTradeHistory",
+        "fetched_at": 1700090000,
+        "issued_at": 1700090100,
+        "backfilled": false,
+        "n": 16,
+        "root": "90394d827d365ad2ccfc0ab6d842a6365350ec8453d56e8f3190907459d84c3d",
+        "control": "steam_openid"
+      },
+      "sig": "d15b85554baf684ef8cfcbc33ee06c5af682404694d1130cad7e4322e8e48560a6eb6c986b700167e4d6f3b2c0834e087ad1808bdd2887aa78b806d936c34804",
+      "leaf": "a63245504788e64e10bb42a39de5e6522e061bebb77779a7b590ca251f2835a1"
+    },
+    {
+      "index": 4,
+      "kind": "withdraw",
+      "statement": {
+        "v": 1,
+        "kind": "withdraw",
+        "id": "01JTESTSHARE00000000000000",
+        "entry": "01JTESTVECTOR0000000000000",
+        "at": 1700100000,
+        "key": "test-2026a"
+      },
+      "sig": "d982be876e102537d00ae0553fc55bb7500d77215a9f15cb0cc5f311b9d521c3d407ece13a4715ec52b83efbc9f5410bb7fae92b4428987d92a552c445a0df01",
+      "leaf": "62e702c12eb554d205b80f6253d46fc61cd488263dd92c931cc1f1b4f439fd5b"
+    },
+    {
+      "index": 5,
+      "kind": "entry",
+      "statement": {
+        "v": 1,
+        "kind": "entry",
+        "id": "01JTESTVECTOR0000000000001",
+        "rev": 2,
+        "key": "test-2026a",
+        "tier": "double_ledgered",
+        "source": "IEconService/GetTradeHistory",
+        "fetched_at": 1700090000,
+        "issued_at": 1700172800,
+        "backfilled": false,
+        "n": 16,
+        "root": "90394d827d365ad2ccfc0ab6d842a6365350ec8453d56e8f3190907459d84c3d",
+        "first_issued_at": 1700090100,
+        "control": "steam_openid"
+      },
+      "sig": "8cd86db8b755818a9589da2f0ca4443e679e348aa10e01e652dad3c1222130ec546e81b584faf8db032b760411a1d106f83b20fe379423faf7db1046dd92f206",
+      "leaf": "ae8fe264e7d6fb8cada057e166d5685940b9d2064ccccba401b6d93e8aa55e62"
+    }
+  ],
+  "roots": {
+    "1": "4b0ce456ec044e5e31e75708b6d322394e0ac42e504475123e6112627ed130df",
+    "2": "eb220818a38ae846f34d8c769bdfef153964506d7d4fc73a12cdc9f016142f4e",
+    "3": "e5cf7fffebcd6e75865c76e856046ada5cbe607c58b3c098cfdcb9747e85d389",
+    "4": "ef4a530984feb5dd5d4cd25f9a9e6a37b8308349e73855d23df5d6ba138aec2a",
+    "5": "d391b765eb76249d29ed66a5fb081499fb600d813e35f3115eaffffb07c68c8e",
+    "6": "b8cde0f3e3b84100d3c85e09c517fc42cfaa88915f454d8a7522a11732fe40d8"
+  },
+  "inclusion": [
+    {
+      "index": 2,
+      "tree_size": 6,
+      "path": [
+        "a63245504788e64e10bb42a39de5e6522e061bebb77779a7b590ca251f2835a1",
+        "eb220818a38ae846f34d8c769bdfef153964506d7d4fc73a12cdc9f016142f4e",
+        "24bd62de9893299b868cdd50cc08358ddf312d6306937435c36b1a18fe35acca"
+      ]
+    },
+    {
+      "index": 5,
+      "tree_size": 6,
+      "path": [
+        "62e702c12eb554d205b80f6253d46fc61cd488263dd92c931cc1f1b4f439fd5b",
+        "ef4a530984feb5dd5d4cd25f9a9e6a37b8308349e73855d23df5d6ba138aec2a"
+      ]
+    },
+    {
+      "index": 2,
+      "tree_size": 3,
+      "path": [
+        "eb220818a38ae846f34d8c769bdfef153964506d7d4fc73a12cdc9f016142f4e"
+      ]
+    }
+  ],
+  "consistency": [
+    {
+      "first": 3,
+      "second": 6,
+      "path": [
+        "596316f01859cfded61b34f04d4c5780f678c910894901ab089d8bf06abbf331",
+        "a63245504788e64e10bb42a39de5e6522e061bebb77779a7b590ca251f2835a1",
+        "eb220818a38ae846f34d8c769bdfef153964506d7d4fc73a12cdc9f016142f4e",
+        "24bd62de9893299b868cdd50cc08358ddf312d6306937435c36b1a18fe35acca"
+      ]
+    },
+    {
+      "first": 4,
+      "second": 6,
+      "path": [
+        "24bd62de9893299b868cdd50cc08358ddf312d6306937435c36b1a18fe35acca"
+      ]
+    }
+  ]
+}

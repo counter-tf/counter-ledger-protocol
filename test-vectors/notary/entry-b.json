@@ -1,0 +1,234 @@
+{
+  "trade": {
+    "tradeid": "4000000000000000002",
+    "steamid_other": "76561190000000003",
+    "time_init": 1700086400,
+    "status": 3,
+    "assets_given": [
+      {
+        "appid": 440,
+        "assetid": "11000000010",
+        "new_assetid": "12000000010",
+        "classid": "2675",
+        "instanceid": "11040578",
+        "amount": "1"
+      },
+      {
+        "appid": 440,
+        "assetid": "11000000011",
+        "new_assetid": "12000000011",
+        "classid": "2675",
+        "instanceid": "11040578",
+        "amount": "1"
+      }
+    ],
+    "assets_received": [
+      {
+        "appid": 440,
+        "assetid": "13000000020",
+        "new_assetid": "14000000020",
+        "classid": "901",
+        "instanceid": "902",
+        "amount": "1"
+      }
+    ]
+  },
+  "account": "76561190000000002",
+  "secret": "4343434343434343434343434343434343434343434343434343434343434343",
+  "facts": {
+    "trade.id": "4000000000000000002",
+    "trade.time": 1700086400,
+    "trade.status": 3,
+    "party.lo": "76561190000000002",
+    "party.hi": "76561190000000003",
+    "asset.0": {
+      "dir": "lo>hi",
+      "appid": "440",
+      "assetid": "11000000010",
+      "new_assetid": "12000000010",
+      "classid": "2675",
+      "instanceid": "11040578",
+      "amount": "1"
+    },
+    "asset.1": {
+      "dir": "lo>hi",
+      "appid": "440",
+      "assetid": "11000000011",
+      "new_assetid": "12000000011",
+      "classid": "2675",
+      "instanceid": "11040578",
+      "amount": "1"
+    },
+    "asset.2": {
+      "dir": "hi>lo",
+      "appid": "440",
+      "assetid": "13000000020",
+      "new_assetid": "14000000020",
+      "classid": "901",
+      "instanceid": "902",
+      "amount": "1"
+    },
+    "look.2": {
+      "defindex": "200",
+      "quality": "11",
+      "spells": [
+        "Exorcism"
+      ],
+      "killstreak": "0",
+      "name": "Strange Scattergun (Exorcism)"
+    },
+    "deal.summary": {
+      "given": {
+        "keys": "2",
+        "metal_scrap": "0",
+        "items": "0"
+      },
+      "received": {
+        "keys": "0",
+        "metal_scrap": "0",
+        "items": "1"
+      }
+    },
+    "pad.0": "198c66709cc8eb9de9f7d6b1444e8406",
+    "pad.1": "7791ca9606be01a941424cfa436b6ac9",
+    "pad.2": "38d65031bf62df18b83a8edc4b702a37",
+    "pad.3": "473641d2c6eb6e3724db607e72e7fdee",
+    "pad.4": "b74684788eb6e8dca02df590b002ef14",
+    "pad.5": "f50064cbe54c71a863eb5a21cbb7c55c"
+  },
+  "leaves": [
+    {
+      "label": "trade.time",
+      "salt": "146567333ca371cc7267e503c57420e05621a2cf55d241996544b26ad69f9b63",
+      "canonical_pair": "[\"trade.time\",1700086400]",
+      "leaf": "533d3c22ea70d6f447aa6df9540c1c16d3bab41b875c57c19d167e6ff16784c1"
+    },
+    {
+      "label": "asset.1",
+      "salt": "34d5eabcebf8a95c7737ba78fc77082e98836c4a3a37f280c9ca98e510ec0ac3",
+      "canonical_pair": "[\"asset.1\",{\"amount\":\"1\",\"appid\":\"440\",\"assetid\":\"11000000011\",\"classid\":\"2675\",\"dir\":\"lo>hi\",\"instanceid\":\"11040578\",\"new_assetid\":\"12000000011\"}]",
+      "leaf": "0180c0b8f7d5bb5d385552ad0dc873d1811befcd81e38109ee82a0db5a9c71bb"
+    },
+    {
+      "label": "party.hi",
+      "salt": "3b6624be2ef73fbb439f958e864bd34294796d407040b6b2bc9a7e48ce93ca4f",
+      "canonical_pair": "[\"party.hi\",\"76561190000000003\"]",
+      "leaf": "61b290ca7416dcdfc9e20db9b019f958aea92d80ac5512f40a84355bf5672f33"
+    },
+    {
+      "label": "pad.0",
+      "salt": "4f0bd737982444f76c08a53566e9ca32c906b82f14fbb96b41010c2e973e64e9",
+      "canonical_pair": "[\"pad.0\",\"198c66709cc8eb9de9f7d6b1444e8406\"]",
+      "leaf": "ff05db8298c75455c0c2b1d55690927fda2b809e533cd5983ad7c37078ac6203"
+    },
+    {
+      "label": "deal.summary",
+      "salt": "5057f67f1615528707865660e60ed690ddf5e7c8b84bab31b2d6eb81c37eb895",
+      "canonical_pair": "[\"deal.summary\",{\"given\":{\"items\":\"0\",\"keys\":\"2\",\"metal_scrap\":\"0\"},\"received\":{\"items\":\"1\",\"keys\":\"0\",\"metal_scrap\":\"0\"}}]",
+      "leaf": "df50ed1975b68f51917f92706a0b3aad6331aa64a20ac360a4ed979ac69588e5"
+    },
+    {
+      "label": "trade.status",
+      "salt": "677e2b3813c38dd2784006117258c7b490464e678f09dbc18aa11c29ee0dde35",
+      "canonical_pair": "[\"trade.status\",3]",
+      "leaf": "f866b678070cbe41623be66dfd3d8eeceac5e3a75d4a4e421d32844db54010ca"
+    },
+    {
+      "label": "trade.id",
+      "salt": "834ac33fedc1bab928e43406f024f91f3d61783c2b79cdd404b4878fb0648b11",
+      "canonical_pair": "[\"trade.id\",\"4000000000000000002\"]",
+      "leaf": "daf77a6ff0c7fbec25d66b36a77d0c422d49afac6ac24ceb2e4e253ca171f308"
+    },
+    {
+      "label": "asset.0",
+      "salt": "870e891086a3a12da626a656910a93a26847574217b64618cb982c319cb33016",
+      "canonical_pair": "[\"asset.0\",{\"amount\":\"1\",\"appid\":\"440\",\"assetid\":\"11000000010\",\"classid\":\"2675\",\"dir\":\"lo>hi\",\"instanceid\":\"11040578\",\"new_assetid\":\"12000000010\"}]",
+      "leaf": "5ef79ca950a5c3c9af4f43d04069732fb68ca6fa64b4c6eff5b7cd29a848a726"
+    },
+    {
+      "label": "party.lo",
+      "salt": "9f6a8ce0cce84634a2bc73e1d92b32cf18c549341b1e64d55aa62386245c06fc",
+      "canonical_pair": "[\"party.lo\",\"76561190000000002\"]",
+      "leaf": "eb54157eff726b6bf2240dfaa31804dc4682473363b9464e3d86bd3ad72c9ccc"
+    },
+    {
+      "label": "pad.2",
+      "salt": "a38f961d8b73877e20986bc8803c6e29a4e8cb449d7d059e140140a58745a7bc",
+      "canonical_pair": "[\"pad.2\",\"38d65031bf62df18b83a8edc4b702a37\"]",
+      "leaf": "647c090cbfcde65487c66dad300bdab5fcb02d4498b3719c6a270cfb01329a8a"
+    },
+    {
+      "label": "pad.4",
+      "salt": "a50401f2e72d8b2aa4d43ae5f47482de6500388f6fac54fd695b0d39a33ef62b",
+      "canonical_pair": "[\"pad.4\",\"b74684788eb6e8dca02df590b002ef14\"]",
+      "leaf": "c9abf074e64488a3b920818fa006f995aa84f213bec66e05015f2a5743017a66"
+    },
+    {
+      "label": "look.2",
+      "salt": "b0f7a8e2348b4b31ee6875dc3777b2c0481dad98c5bd0f4f63d0ab53eea89adb",
+      "canonical_pair": "[\"look.2\",{\"defindex\":\"200\",\"killstreak\":\"0\",\"name\":\"Strange Scattergun (Exorcism)\",\"quality\":\"11\",\"spells\":[\"Exorcism\"]}]",
+      "leaf": "9fbde85d34c1924dec4253de4b36d0ec48b293f2678547477b5b8894f9bbc734"
+    },
+    {
+      "label": "pad.5",
+      "salt": "c362565d04ca8e2c955d8f7b42357b5f13a6ef39bccd2eaaa0447f4458993bea",
+      "canonical_pair": "[\"pad.5\",\"f50064cbe54c71a863eb5a21cbb7c55c\"]",
+      "leaf": "f418b8d5a2fd12d72c4c66fc6939e73fb920f0d266c4cf5dcf2e2aa2628bea3e"
+    },
+    {
+      "label": "pad.3",
+      "salt": "e1e77a078822d6a28f052b493e24194dcc23d4c1e0cfb35842e3730735927f95",
+      "canonical_pair": "[\"pad.3\",\"473641d2c6eb6e3724db607e72e7fdee\"]",
+      "leaf": "8faeee299418260568cece17f60f1b402986740a3993ce74280fed38461d7b27"
+    },
+    {
+      "label": "pad.1",
+      "salt": "f289e1c4a27daa4f1ed2b517e8a3d6d02306958a659dc061c14c98df3bc06936",
+      "canonical_pair": "[\"pad.1\",\"7791ca9606be01a941424cfa436b6ac9\"]",
+      "leaf": "e4dd7d674c7a6bf5905d77663618fefb44a10162eb293462a308b24e370b12f6"
+    },
+    {
+      "label": "asset.2",
+      "salt": "f9e1af9a0607ed4d537af1610b9f4fd88ef14763afc6e3513b376814a7d573a8",
+      "canonical_pair": "[\"asset.2\",{\"amount\":\"1\",\"appid\":\"440\",\"assetid\":\"13000000020\",\"classid\":\"901\",\"dir\":\"hi>lo\",\"instanceid\":\"902\",\"new_assetid\":\"14000000020\"}]",
+      "leaf": "226948c3d53e69705a713a0c056fe8f14eb65838902bff29dfcfb97c73117d76"
+    }
+  ],
+  "statement": {
+    "v": 1,
+    "kind": "entry",
+    "id": "01JTESTVECTOR0000000000001",
+    "rev": 1,
+    "key": "test-2026a",
+    "tier": "ledger_assured",
+    "source": "IEconService/GetTradeHistory",
+    "fetched_at": 1700090000,
+    "issued_at": 1700090100,
+    "backfilled": false,
+    "n": 16,
+    "root": "90394d827d365ad2ccfc0ab6d842a6365350ec8453d56e8f3190907459d84c3d",
+    "control": "steam_openid"
+  },
+  "statement_canonical": "{\"backfilled\":false,\"control\":\"steam_openid\",\"fetched_at\":1700090000,\"id\":\"01JTESTVECTOR0000000000001\",\"issued_at\":1700090100,\"key\":\"test-2026a\",\"kind\":\"entry\",\"n\":16,\"rev\":1,\"root\":\"90394d827d365ad2ccfc0ab6d842a6365350ec8453d56e8f3190907459d84c3d\",\"source\":\"IEconService/GetTradeHistory\",\"tier\":\"ledger_assured\",\"v\":1}",
+  "sig": "d15b85554baf684ef8cfcbc33ee06c5af682404694d1130cad7e4322e8e48560a6eb6c986b700167e4d6f3b2c0834e087ad1808bdd2887aa78b806d936c34804",
+  "log_leaf": "a63245504788e64e10bb42a39de5e6522e061bebb77779a7b590ca251f2835a1",
+  "rev2": {
+    "statement": {
+      "v": 1,
+      "kind": "entry",
+      "id": "01JTESTVECTOR0000000000001",
+      "rev": 2,
+      "key": "test-2026a",
+      "tier": "double_ledgered",
+      "source": "IEconService/GetTradeHistory",
+      "fetched_at": 1700090000,
+      "issued_at": 1700172800,
+      "backfilled": false,
+      "n": 16,
+      "root": "90394d827d365ad2ccfc0ab6d842a6365350ec8453d56e8f3190907459d84c3d",
+      "first_issued_at": 1700090100,
+      "control": "steam_openid"
+    },
+    "sig": "8cd86db8b755818a9589da2f0ca4443e679e348aa10e01e652dad3c1222130ec546e81b584faf8db032b760411a1d106f83b20fe379423faf7db1046dd92f206"
+  }
+}

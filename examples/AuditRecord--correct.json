@@ -1,0 +1,15 @@
+{
+  "seq": 90211,
+  "at": "2026-11-02T10:00:00Z",
+  "actor": "owner",
+  "action": "correct",
+  "target_kind": "unit",
+  "target": "11500000007",
+  "before": {
+    "keys": "2"
+  },
+  "after": {
+    "keys": "2.5"
+  },
+  "correction": "cor_000031"
+}

@@ -1,0 +1,42 @@
+{
+  "original_id": "11500000007",
+  "look": {
+    "defindex": 200,
+    "quality": 11,
+    "spells": [
+      "Exorcism"
+    ],
+    "sku": "200;11",
+    "name": "Strange Scattergun"
+  },
+  "links": [
+    {
+      "from": "11500000007",
+      "to": "13000000020",
+      "at": "2025-06-01T12:00:00Z",
+      "reason": "trade"
+    },
+    {
+      "from": "13000000020",
+      "to": "14000000020",
+      "at": "2026-11-02T08:59:41Z",
+      "reason": "trade"
+    }
+  ],
+  "stays": [
+    {
+      "steamid": "76561190000000003",
+      "asset_id": "13000000020",
+      "first_seen": "2025-06-01T12:05:00Z",
+      "last_seen": "2026-11-01T22:00:00Z",
+      "source": "steam_web_api"
+    },
+    {
+      "steamid": "76561190000000002",
+      "asset_id": "14000000020",
+      "first_seen": "2026-11-02T09:14:05Z",
+      "last_seen": "2026-11-02T09:14:05Z",
+      "source": "event_applied"
+    }
+  ]
+}

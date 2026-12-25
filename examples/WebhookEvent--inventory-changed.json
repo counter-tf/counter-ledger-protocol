@@ -1,0 +1,18 @@
+{
+  "type": "inventory.changed",
+  "id": "evt_01JTESTEVENT000000000000",
+  "timestamp": "2026-11-02T09:14:06Z",
+  "changes": [
+    {
+      "cursor": "c_0000000000123456",
+      "steamid": "76561190000000002",
+      "kind": "appeared",
+      "at": "2026-11-02T08:59:41Z",
+      "asset_id": "14000000020",
+      "original_id": "11500000007",
+      "cause": "trade",
+      "source": "event_applied",
+      "snapshot": 41
+    }
+  ]
+}

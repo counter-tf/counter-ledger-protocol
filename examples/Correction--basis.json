@@ -1,0 +1,12 @@
+{
+  "id": "cor_000031",
+  "target_kind": "unit",
+  "target": "11500000007",
+  "field": "basis",
+  "value": {
+    "keys": "2.5"
+  },
+  "reason": "paid 2 keys plus a 0.5 key commission",
+  "created_at": "2026-11-02T10:00:00Z",
+  "created_by": "owner"
+}

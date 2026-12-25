@@ -1,0 +1,18 @@
+{
+  "deal_id": "deal_000124",
+  "kind": "split",
+  "at": "2023-11-20T10:00:00Z",
+  "trades": [
+    "76561190000000002/4000000000000000003",
+    "76561190000000002/4000000000000000004"
+  ],
+  "given": {
+    "keys": "5"
+  },
+  "received": {
+    "metal_scrap": 2925
+  },
+  "value_keys": "5",
+  "price_state": "confirmed",
+  "classified_by": "rule"
+}

@@ -1,0 +1,5865 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ledger.example/v1/schemas/clp.schema.json",
+  "title": "Counter Ledger Protocol (clp/1) records, draft",
+  "description": "The JSON Schema 2020-12 bundle of every clp/1 model, generated from the reference implementation's API definition. Validate a record against #/$defs/<Model> (clp-09 §5).",
+  "$defs": {
+    "Actor": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "string",
+          "enum": [
+            "owner",
+            "system",
+            "rule",
+            "import",
+            "client",
+            "reviewer"
+          ]
+        }
+      ],
+      "description": "Who acted, in an audit record. Never a site account id of anyone but the reader."
+    },
+    "AddAccountRequest": {
+      "type": "object",
+      "required": [
+        "steamid"
+      ],
+      "properties": {
+        "steamid": {
+          "$ref": "#/$defs/SteamId"
+        },
+        "label": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        }
+      }
+    },
+    "Amount": {
+      "type": "object",
+      "properties": {
+        "keys": {
+          "$ref": "#/$defs/KeysDecimal"
+        },
+        "metal_scrap": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "usd_cents": {
+          "type": "integer",
+          "format": "int64"
+        }
+      },
+      "description": "An amount in the protocol's units: keys (decimal string), metal in whole scrap (9 scrap = 1 refined), and\noptionally US cents. A value is the sum of its parts; an absent part is zero."
+    },
+    "ApiKey": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "prefix",
+        "created_at",
+        "scopes",
+        "tier"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "prefix": {
+          "type": "string",
+          "description": "The first 8 characters, to recognise it."
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "last_used_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "scopes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The scopes an API key may carry: public reads, valuation, the inventory cache of public inventories."
+        },
+        "tier": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "free",
+                "partner"
+              ]
+            },
+            {
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "description": "A partner API key as listed (the secret is shown once, at creation)."
+    },
+    "AssetHistory": {
+      "type": "object",
+      "required": [
+        "original_id",
+        "links",
+        "stays"
+      ],
+      "properties": {
+        "original_id": {
+          "$ref": "#/$defs/AssetId"
+        },
+        "look": {
+          "$ref": "#/$defs/Look"
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AssetLink"
+          }
+        },
+        "stays": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AssetStay"
+          }
+        }
+      },
+      "description": "An item's public history: its id chain and where it was seen, from public observations only."
+    },
+    "AssetId": {
+      "type": "string",
+      "pattern": "^[0-9]{1,20}$",
+      "description": "A Steam asset id (or original id) as a decimal string."
+    },
+    "AssetLink": {
+      "type": "object",
+      "required": [
+        "from",
+        "to",
+        "at",
+        "reason"
+      ],
+      "properties": {
+        "from": {
+          "$ref": "#/$defs/AssetId"
+        },
+        "to": {
+          "$ref": "#/$defs/AssetId"
+        },
+        "at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "reason": {
+          "type": "string",
+          "description": "trade, market, holdings (an in-place change), backpack_tf, ... (registry: clp-11 §4.5)."
+        }
+      },
+      "description": "One link of an asset's id chain: the id it had, the id it got, when and why."
+    },
+    "AssetStay": {
+      "type": "object",
+      "required": [
+        "steamid",
+        "asset_id",
+        "first_seen",
+        "last_seen",
+        "source"
+      ],
+      "properties": {
+        "steamid": {
+          "$ref": "#/$defs/SteamId"
+        },
+        "asset_id": {
+          "$ref": "#/$defs/AssetId"
+        },
+        "first_seen": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "last_seen": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "source": {
+          "$ref": "#/$defs/InventorySource"
+        }
+      }
+    },
+    "AssociationKind": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "string",
+          "enum": [
+            "alias",
+            "same_operator",
+            "group",
+            "bot_of_service",
+            "bot_user",
+            "ownership_change"
+          ]
+        }
+      ],
+      "description": "Association kinds (registry: clp-11 §4.20)."
+    },
+    "AssociationMember": {
+      "type": "object",
+      "required": [
+        "steamid",
+        "role"
+      ],
+      "properties": {
+        "steamid": {
+          "$ref": "#/$defs/SteamId"
+        },
+        "role": {
+          "type": "string",
+          "description": "member, bot, user, service-account, account, new_owner, previous_owner."
+        }
+      }
+    },
+    "AssociationSuggestion": {
+      "type": "object",
+      "required": [
+        "kind",
+        "members"
+      ],
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/AssociationKind"
+        },
+        "members": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AssociationMember"
+          }
+        },
+        "service": {
+          "type": "string"
+        },
+        "valid_from": {
+          "type": "string",
+          "format": "date"
+        },
+        "valid_to": {
+          "type": "string",
+          "format": "date"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "note": {
+          "type": "string"
+        },
+        "self_declared": {
+          "type": "boolean",
+          "description": "True: a self-declaration about an account the caller proved is theirs."
+        }
+      }
+    },
+    "AuditRecord": {
+      "type": "object",
+      "required": [
+        "seq",
+        "at",
+        "actor",
+        "action"
+      ],
+      "properties": {
+        "seq": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "actor": {
+          "$ref": "#/$defs/Actor"
+        },
+        "client_id": {
+          "type": "string"
+        },
+        "action": {
+          "type": "string",
+          "description": "correct, undo, import, classify, sync, share, withdraw, consent, ..."
+        },
+        "target_kind": {
+          "type": "string"
+        },
+        "target": {
+          "type": "string"
+        },
+        "before": {},
+        "after": {},
+        "correction": {
+          "type": "string"
+        }
+      },
+      "description": "One audit record. The audit log is append-only and ordered by seq."
+    },
+    "AuthorizationServerMetadata": {
+      "type": "object",
+      "required": [
+        "issuer",
+        "authorization_endpoint",
+        "token_endpoint",
+        "revocation_endpoint",
+        "scopes_supported",
+        "response_types_supported",
+        "grant_types_supported",
+        "code_challenge_methods_supported",
+        "token_endpoint_auth_methods_supported"
+      ],
+      "properties": {
+        "issuer": {
+          "type": "string",
+          "format": "uri"
+        },
+        "authorization_endpoint": {
+          "type": "string",
+          "format": "uri"
+        },
+        "token_endpoint": {
+          "type": "string",
+          "format": "uri"
+        },
+        "revocation_endpoint": {
+          "type": "string",
+          "format": "uri"
+        },
+        "introspection_endpoint": {
+          "type": "string",
+          "format": "uri"
+        },
+        "registration_endpoint": {
+          "type": "string",
+          "format": "uri"
+        },
+        "scopes_supported": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "response_types_supported": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "code"
+            ]
+          }
+        },
+        "grant_types_supported": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "code_challenge_methods_supported": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "S256"
+            ]
+          }
+        },
+        "token_endpoint_auth_methods_supported": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "dpop_signing_alg_values_supported": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "RFC 9449 DPoP algorithms, when sender-constrained tokens are offered."
+        }
+      },
+      "description": "The OAuth 2.0 Authorization Server Metadata (RFC 8414) a clp/1 server publishes. Members beyond these are\nallowed (RFC 8414 §2)."
+    },
+    "BatchInventoryRequest": {
+      "type": "object",
+      "required": [
+        "steamids"
+      ],
+      "properties": {
+        "steamids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SteamId"
+          },
+          "maxItems": 100,
+          "description": "At most 100."
+        },
+        "if_none_match": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/EntityTag"
+          },
+          "description": "Per steamid, the ETag the client holds: an unchanged inventory answers 304 in its slot without items."
+        },
+        "view": {
+          "type": "string",
+          "enum": [
+            "full",
+            "freshness"
+          ],
+          "description": "\"full\" (default) or \"freshness\" (no items: only whether each changed)."
+        }
+      }
+    },
+    "BatchInventoryResponse": {
+      "type": "object",
+      "required": [
+        "results"
+      ],
+      "properties": {
+        "results": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/BatchInventorySlot"
+          }
+        }
+      }
+    },
+    "BatchInventorySlot": {
+      "type": "object",
+      "required": [
+        "steamid",
+        "status"
+      ],
+      "properties": {
+        "steamid": {
+          "$ref": "#/$defs/SteamId"
+        },
+        "status": {
+          "type": "integer",
+          "format": "int32",
+          "description": "The HTTP status this inventory would have had alone: 200, 304, 403 (private), 404 (unknown), 503 (queued)."
+        },
+        "etag": {
+          "$ref": "#/$defs/EntityTag"
+        },
+        "inventory": {
+          "$ref": "#/$defs/Inventory"
+        },
+        "problem": {
+          "$ref": "#/$defs/ProblemDetails"
+        }
+      }
+    },
+    "Board": {
+      "type": "object",
+      "required": [
+        "board",
+        "entries"
+      ],
+      "properties": {
+        "board": {
+          "type": "string"
+        },
+        "entries": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "rank": {
+                "type": "integer",
+                "format": "int32"
+              },
+              "handle": {
+                "type": "string"
+              },
+              "bucket": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "rank",
+              "handle",
+              "bucket"
+            ]
+          }
+        }
+      }
+    },
+    "BookAccount": {
+      "type": "object",
+      "required": [
+        "steamid",
+        "role",
+        "verified",
+        "added_at"
+      ],
+      "properties": {
+        "steamid": {
+          "$ref": "#/$defs/SteamId"
+        },
+        "label": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string",
+          "description": "main, bot, alt, storage (registry: clp-11 §4.8)."
+        },
+        "verified": {
+          "type": "boolean",
+          "description": "The owner proved control (Steam OpenID as this account, or a stored session for it). Unverified accounts are\ncrawled but never notarised."
+        },
+        "control": {
+          "type": "string",
+          "enum": [
+            "steam_openid",
+            "steam_session"
+          ]
+        },
+        "added_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "coverage": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/SourceCoverage"
+          },
+          "description": "Per source (trades, inventory, market, offers), how far the crawl has read."
+        }
+      },
+      "description": "A Steam account in the book."
+    },
+    "BookEvent": {
+      "type": "object",
+      "required": [
+        "ref",
+        "account",
+        "at",
+        "kind",
+        "source",
+        "assets_in",
+        "assets_out"
+      ],
+      "properties": {
+        "ref": {
+          "type": "string"
+        },
+        "account": {
+          "$ref": "#/$defs/SteamId"
+        },
+        "at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "shown_at": {
+          "type": "string",
+          "description": "What Steam showed as the time, when it differs (inventory history pages show a local clock)."
+        },
+        "kind": {
+          "type": "string",
+          "description": "ChangeCause values plus ledger-only ones (registry: clp-11 §4.4)."
+        },
+        "source": {
+          "type": "string"
+        },
+        "assets_in": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TradeAsset"
+          }
+        },
+        "assets_out": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TradeAsset"
+          }
+        },
+        "price": {
+          "$ref": "#/$defs/Amount"
+        },
+        "confidence": {
+          "type": "number",
+          "format": "float"
+        }
+      },
+      "description": "An event that is not a Steam trade: an inventory history row, a market sale, a snapshot difference."
+    },
+    "BookSummary": {
+      "type": "object",
+      "required": [
+        "accounts",
+        "trades",
+        "units_held",
+        "needs_you"
+      ],
+      "properties": {
+        "accounts": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "trades": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "units_held": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "value_held": {
+          "$ref": "#/$defs/Amount"
+        },
+        "basis_held": {
+          "$ref": "#/$defs/Amount"
+        },
+        "realised_gain_keys": {
+          "$ref": "#/$defs/KeysDecimal"
+        },
+        "needs_you": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Items waiting for the owner's word (unclassified, pending cash deals)."
+        },
+        "last_sync_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "BotConsent": {
+      "type": "object",
+      "required": [
+        "account",
+        "scopes",
+        "granted_at",
+        "consent_id"
+      ],
+      "properties": {
+        "account": {
+          "$ref": "#/$defs/SteamId"
+        },
+        "scopes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "granted_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "consent_id": {
+          "type": "string"
+        }
+      }
+    },
+    "BotConsentRequest": {
+      "type": "object",
+      "required": [
+        "account",
+        "scopes"
+      ],
+      "properties": {
+        "account": {
+          "$ref": "#/$defs/SteamId"
+        },
+        "scopes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "description": "Per-account bot consent. Scopes: cancel, resend, move (registry: clp-11 §4.22). \"accept\" is\nrefused by name."
+    },
+    "CashDealRequest": {
+      "type": "object",
+      "required": [
+        "at",
+        "usd_cents",
+        "terms_form"
+      ],
+      "properties": {
+        "at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "partner": {
+          "$ref": "#/$defs/SteamId"
+        },
+        "trades": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "usd_cents": {
+          "type": "integer",
+          "format": "int64",
+          "description": "USD paid or received, cents."
+        },
+        "terms_form": {
+          "type": "string",
+          "enum": [
+            "key_usd",
+            "buds_usd",
+            "per_item"
+          ],
+          "description": "\"key_usd\" (a key rate), \"buds_usd\", \"per_item\" (amounts that sum to the cash)."
+        },
+        "key_usd": {
+          "type": "string"
+        },
+        "per_item": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/Amount"
+          }
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "description": "A cash, PayPal or BTC deal the owner records."
+    },
+    "ChangeCause": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "string",
+          "enum": [
+            "trade",
+            "craft",
+            "unbox",
+            "drop",
+            "store",
+            "support",
+            "gift_in",
+            "gift_out",
+            "market_buy",
+            "market_sell",
+            "market_list",
+            "consume",
+            "modify",
+            "unknown"
+          ]
+        }
+      ],
+      "description": "Why the server thinks it changed (registry: clp-11 §4.4); `confidence` says how sure. Ledger-only causes(a cost, a partner) never appear here."
+    },
+    "ChangeKind": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "string",
+          "enum": [
+            "appeared",
+            "left",
+            "modified",
+            "snapshot",
+            "private",
+            "public"
+          ]
+        }
+      ],
+      "description": "What an inventory change is (registry: clp-11 §4.3)."
+    },
+    "ClientRegistration": {
+      "type": "object",
+      "required": [
+        "client_name",
+        "redirect_uris",
+        "token_endpoint_auth_method",
+        "scope",
+        "client_id",
+        "client_id_issued_at",
+        "review_state"
+      ],
+      "properties": {
+        "client_name": {
+          "type": "string"
+        },
+        "redirect_uris": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "token_endpoint_auth_method": {
+          "type": "string",
+          "enum": [
+            "none",
+            "private_key_jwt"
+          ],
+          "description": "\"none\" for public clients (PKCE only), \"private_key_jwt\" for confidential ones."
+        },
+        "scope": {
+          "type": "string"
+        },
+        "client_uri": {
+          "type": "string",
+          "format": "uri"
+        },
+        "policy_uri": {
+          "type": "string",
+          "format": "uri"
+        },
+        "tos_uri": {
+          "type": "string",
+          "format": "uri"
+        },
+        "logo_uri": {
+          "type": "string",
+          "format": "uri"
+        },
+        "jwks_uri": {
+          "type": "string",
+          "format": "uri"
+        },
+        "contacts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "client_id": {
+          "type": "string"
+        },
+        "client_id_issued_at": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "review_state": {
+          "type": "string",
+          "enum": [
+            "approved",
+            "pending",
+            "rejected"
+          ],
+          "description": "\"pending\" until the operator reviews a client asking offers or notary scopes (clp-01 §4.3)."
+        }
+      }
+    },
+    "ClientRegistrationRequest": {
+      "type": "object",
+      "required": [
+        "client_name",
+        "redirect_uris",
+        "token_endpoint_auth_method",
+        "scope"
+      ],
+      "properties": {
+        "client_name": {
+          "type": "string"
+        },
+        "redirect_uris": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "token_endpoint_auth_method": {
+          "type": "string",
+          "enum": [
+            "none",
+            "private_key_jwt"
+          ],
+          "description": "\"none\" for public clients (PKCE only), \"private_key_jwt\" for confidential ones."
+        },
+        "scope": {
+          "type": "string"
+        },
+        "client_uri": {
+          "type": "string",
+          "format": "uri"
+        },
+        "policy_uri": {
+          "type": "string",
+          "format": "uri"
+        },
+        "tos_uri": {
+          "type": "string",
+          "format": "uri"
+        },
+        "logo_uri": {
+          "type": "string",
+          "format": "uri"
+        },
+        "jwks_uri": {
+          "type": "string",
+          "format": "uri"
+        },
+        "contacts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "description": "RFC 7591 client registration request (the fields clp/1 reads)."
+    },
+    "ClpResultMeta": {
+      "type": "object",
+      "required": [
+        "freshness",
+        "etag"
+      ],
+      "properties": {
+        "freshness": {
+          "$ref": "#/$defs/Freshness"
+        },
+        "etag": {
+          "$ref": "#/$defs/EntityTag"
+        }
+      },
+      "description": "clp/1's additions inside `result`, only when the request asked for them (clp_meta=1)."
+    },
+    "Confidence": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        }
+      ]
+    },
+    "Consent": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "scopes",
+        "granted_at",
+        "terms_version"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "client",
+                "share",
+                "bot",
+                "profile",
+                "corroborate"
+              ]
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "description": "\"client\" (an OAuth grant), \"share\" (a sharing part, clp-06), \"bot\" (bot actions on one account, clp-08),\n\"profile\" (a public profile row), \"corroborate\" (lcp/1 confirmation answers)."
+        },
+        "client_id": {
+          "type": "string"
+        },
+        "client_name": {
+          "type": "string"
+        },
+        "scopes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "accounts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SteamId"
+          },
+          "description": "For per-account scopes: which accounts."
+        },
+        "granted_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "revoked_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "supersedes": {
+          "type": "string"
+        },
+        "terms_version": {
+          "type": "string",
+          "description": "The text the user saw when granting, by its version (clp-01 §5)."
+        }
+      },
+      "description": "A consent record: one grant of scopes, by the user, to a client (or to the server itself, for sharing and bot\nactions), with its time and how to revoke it. Consents are append-only: a change is a new record superseding\nthe old one; a revocation sets revoked_at."
+    },
+    "Correction": {
+      "type": "object",
+      "required": [
+        "target_kind",
+        "target",
+        "field",
+        "value",
+        "id",
+        "created_at",
+        "created_by"
+      ],
+      "properties": {
+        "target_kind": {
+          "type": "string",
+          "description": "deal, unit, trade, event, account, partner."
+        },
+        "target": {
+          "type": "string"
+        },
+        "field": {
+          "type": "string",
+          "description": "What is corrected: kind, basis, proceeds, price, terms, is_move, is_gift, look, ... (registry: clp-11 §4.11)."
+        },
+        "value": {},
+        "reason": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "created_by": {
+          "$ref": "#/$defs/Actor"
+        },
+        "client_id": {
+          "type": "string"
+        },
+        "supersedes": {
+          "type": "string"
+        },
+        "undone_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "batch": {
+          "type": "string",
+          "description": "The bulk batch it belongs to, when made in bulk (undone together)."
+        }
+      }
+    },
+    "CorrectionRequest": {
+      "type": "object",
+      "required": [
+        "target_kind",
+        "target",
+        "field",
+        "value"
+      ],
+      "properties": {
+        "target_kind": {
+          "type": "string",
+          "description": "deal, unit, trade, event, account, partner."
+        },
+        "target": {
+          "type": "string"
+        },
+        "field": {
+          "type": "string",
+          "description": "What is corrected: kind, basis, proceeds, price, terms, is_move, is_gift, look, ... (registry: clp-11 §4.11)."
+        },
+        "value": {},
+        "reason": {
+          "type": "string"
+        }
+      },
+      "description": "A correction: the owner's word over a derived value, kept across every rebuild. Never deletes: a later\ncorrection supersedes, an undo sets undone_at."
+    },
+    "CreateApiKeyRequest": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "scopes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "CreatedApiKey": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "prefix",
+        "created_at",
+        "scopes",
+        "tier",
+        "secret"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "prefix": {
+          "type": "string",
+          "description": "The first 8 characters, to recognise it."
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "last_used_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "scopes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The scopes an API key may carry: public reads, valuation, the inventory cache of public inventories."
+        },
+        "tier": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "free",
+                "partner"
+              ]
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "secret": {
+          "type": "string",
+          "description": "Shown once. Send it as `Authorization: Bearer <key>` (or X-API-Key, deprecated)."
+        }
+      }
+    },
+    "CreatedWebhookSubscription": {
+      "type": "object",
+      "required": [
+        "id",
+        "url",
+        "events",
+        "created_at",
+        "state",
+        "secret"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "steamids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SteamId"
+          }
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "active",
+            "disabled"
+          ],
+          "description": "\"active\", or \"disabled\" after deliveries failed for 72 hours."
+        },
+        "delivered_through": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/Cursor"
+            }
+          ],
+          "description": "The feed cursor of the last change delivered."
+        },
+        "secret": {
+          "type": "string",
+          "description": "Standard Webhooks secret (\"whsec_\" + base64), shown once."
+        }
+      }
+    },
+    "Credential": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "hint",
+        "health"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "hint": {
+          "type": "string",
+          "description": "The last 4 characters."
+        },
+        "health": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "ok",
+                "failing",
+                "refused"
+              ]
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "description": "ok, failing (Steam errors: the key stays on duty), refused (a user Verify failed) (the key health policy)."
+        },
+        "last_verified_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "CredentialRequest": {
+      "type": "object",
+      "required": [
+        "kind",
+        "secret"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "description": "steam_web_api_key, steam_refresh_token, mannco, marketplace_tf, ... (registry: clp-11 §4.9)."
+        },
+        "secret": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        }
+      },
+      "description": "A credential the ledger crawls with. The secret is write-only."
+    },
+    "CurrencyEra": {
+      "type": "object",
+      "required": [
+        "currency",
+        "from",
+        "keys_per_unit",
+        "source"
+      ],
+      "properties": {
+        "currency": {
+          "type": "string",
+          "description": "keys, refined, earbuds, bills, max_head, houwar, gfp, tod, australium, ... (registry: clp-11 §4.12)."
+        },
+        "from": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "to": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "keys_per_unit": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/KeysDecimal"
+            }
+          ],
+          "description": "Keys per unit at the start of the span; the server interpolates daily values."
+        },
+        "source": {
+          "type": "string"
+        }
+      },
+      "description": "A historical currency's era: what one unit was worth in keys over a span (public data)."
+    },
+    "Cursor": {
+      "type": "string",
+      "description": "An opaque cursor. Clients MUST NOT parse or construct one."
+    },
+    "Deal": {
+      "type": "object",
+      "required": [
+        "deal_id",
+        "kind",
+        "at",
+        "trades",
+        "given",
+        "received",
+        "price_state",
+        "classified_by"
+      ],
+      "properties": {
+        "deal_id": {
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/DealKind"
+        },
+        "at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "trades": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "given": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/Amount"
+            }
+          ],
+          "description": "What was given and received, counted."
+        },
+        "received": {
+          "$ref": "#/$defs/Amount"
+        },
+        "value_keys": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/KeysDecimal"
+            }
+          ],
+          "description": "The deal's value in keys on its day."
+        },
+        "price_state": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "confirmed",
+                "pending",
+                "presumed"
+              ]
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "description": "confirmed (the owner's word or an anchored currency), pending (estimated at the day's rates), presumed."
+        },
+        "terms": {
+          "type": "object",
+          "additionalProperties": {},
+          "description": "Off-platform terms, the owner's word (a cash rate, per-item amounts)."
+        },
+        "classified_by": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/Actor"
+            }
+          ],
+          "description": "Which classification decided the kind: rule, owner, site pattern."
+        }
+      },
+      "description": "One exchange with one partner: a trade, two halves of a split trade, a brokered pair, a cash deal."
+    },
+    "DealKind": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "string",
+          "enum": [
+            "trade",
+            "split",
+            "brokered",
+            "move",
+            "conversion",
+            "site_in",
+            "site_out",
+            "cash_in",
+            "cash_out",
+            "gift_in",
+            "gift_out",
+            "steam_in",
+            "steam_out",
+            "expense_out",
+            "market_buy",
+            "market_sell",
+            "unclassified_in",
+            "unclassified_out"
+          ]
+        }
+      ],
+      "description": "Deal kinds (registry: clp-11 §4.10)."
+    },
+    "Disposal": {
+      "type": "object",
+      "required": [
+        "unit_id",
+        "acquired_at",
+        "disposed_at",
+        "basis",
+        "proceeds",
+        "gain_keys",
+        "era",
+        "basis_kind"
+      ],
+      "properties": {
+        "unit_id": {
+          "$ref": "#/$defs/AssetId"
+        },
+        "look": {
+          "$ref": "#/$defs/Look"
+        },
+        "acquired_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "disposed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "basis": {
+          "$ref": "#/$defs/Amount"
+        },
+        "proceeds": {
+          "$ref": "#/$defs/Amount"
+        },
+        "gain_keys": {
+          "$ref": "#/$defs/KeysDecimal"
+        },
+        "era": {
+          "type": "string",
+          "description": "Cash-out era the disposal falls in."
+        },
+        "basis_kind": {
+          "type": "string"
+        }
+      },
+      "description": "A unit that left the book, with its gain."
+    },
+    "EntityTag": {
+      "type": "string",
+      "description": "A strong entity tag as RFC 9110 writes it, quotes included."
+    },
+    "EraMark": {
+      "type": "object",
+      "required": [
+        "id",
+        "at"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "label": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "description": "A cash-out mark: it closes an era of the book. Eras are half-open: [mark i, mark i+1)."
+    },
+    "EraMarkRequest": {
+      "type": "object",
+      "required": [
+        "at"
+      ],
+      "properties": {
+        "at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "label": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "ExchangeRates": {
+      "type": "object",
+      "required": [
+        "refined_per_key",
+        "source",
+        "at"
+      ],
+      "properties": {
+        "refined_per_key": {
+          "type": "string"
+        },
+        "usd_cents_per_key": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "source": {
+          "type": "string"
+        },
+        "at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "FactSource": {
+      "type": "object",
+      "required": [
+        "source",
+        "read_at"
+      ],
+      "properties": {
+        "source": {
+          "type": "string"
+        },
+        "read_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        }
+      }
+    },
+    "FieldError": {
+      "type": "object",
+      "required": [
+        "pointer",
+        "detail"
+      ],
+      "properties": {
+        "pointer": {
+          "type": "string",
+          "description": "RFC 6901 JSON Pointer into the request body."
+        },
+        "detail": {
+          "type": "string"
+        }
+      }
+    },
+    "Freshness": {
+      "type": "object",
+      "required": [
+        "seen_at",
+        "source",
+        "stale_after",
+        "state",
+        "snapshot"
+      ],
+      "properties": {
+        "seen_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When this copy's content was last confirmed against its source."
+        },
+        "source": {
+          "$ref": "#/$defs/InventorySource"
+        },
+        "stale_after": {
+          "type": "string",
+          "format": "date-time",
+          "description": "After this instant a client SHOULD treat the copy as stale."
+        },
+        "state": {
+          "$ref": "#/$defs/FreshnessState"
+        },
+        "checked_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the server last tried a read, successful or not."
+        },
+        "snapshot": {
+          "type": "integer",
+          "format": "int64",
+          "description": "The snapshot sequence this copy is; it changes when the content changes and only then."
+        },
+        "cursor": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/Cursor"
+            }
+          ],
+          "description": "The change-feed cursor just after this snapshot: read the feed from here to stay current."
+        }
+      },
+      "description": "Freshness metadata. Every cached answer carries it (and the CLP-Seen-At, CLP-Source, CLP-Stale-After headers)."
+    },
+    "FreshnessHeaders": {
+      "type": "object",
+      "description": "Freshness as response headers (on every inventory answer, compatible or native)."
+    },
+    "FreshnessState": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "string",
+          "enum": [
+            "fresh",
+            "stale",
+            "private",
+            "unreadable",
+            "unknown"
+          ]
+        }
+      ],
+      "description": "How a cached copy stands (clp-02 §4)."
+    },
+    "HoldingStatement": {
+      "type": "object",
+      "required": [
+        "v",
+        "kind",
+        "id",
+        "rev",
+        "key",
+        "tier",
+        "source",
+        "fetched_at",
+        "issued_at",
+        "backfilled",
+        "n",
+        "root"
+      ],
+      "properties": {
+        "v": {
+          "type": "number",
+          "enum": [
+            1
+          ]
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "holding"
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "rev": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "key": {
+          "type": "string"
+        },
+        "tier": {
+          "type": "string",
+          "enum": [
+            "ledger_assured",
+            "steam_proven"
+          ]
+        },
+        "source": {
+          "type": "string"
+        },
+        "fetched_at": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "issued_at": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "backfilled": {
+          "type": "boolean"
+        },
+        "control": {
+          "type": "string",
+          "enum": [
+            "steam_openid",
+            "steam_session"
+          ]
+        },
+        "n": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "root": {
+          "type": "string"
+        }
+      },
+      "description": "A holdings statement (clp-05 §9, NEW): \"account A held these committed assets when read at T\". Same commitment\nand signature rules as an lcp/1 entry, kind \"holding\"."
+    },
+    "ImportJob": {
+      "type": "object",
+      "required": [
+        "id",
+        "format",
+        "state",
+        "received_at",
+        "records",
+        "added",
+        "duplicates",
+        "rejected"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "format": {
+          "type": "string",
+          "description": "clp-jsonl/1, steam-trade-history, steam-inventory-history, mptf-export, mptf-csv, mannco, dabble, ...(registry: clp-11 §4.13)."
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "queued",
+            "running",
+            "done",
+            "failed"
+          ]
+        },
+        "received_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "records": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "added": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "duplicates": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "rejected": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/FieldError"
+          }
+        }
+      },
+      "description": "An import job."
+    },
+    "IntrospectionResponse": {
+      "type": "object",
+      "required": [
+        "active"
+      ],
+      "properties": {
+        "active": {
+          "type": "boolean"
+        },
+        "scope": {
+          "type": "string"
+        },
+        "client_id": {
+          "type": "string"
+        },
+        "sub": {
+          "type": "string",
+          "description": "The subject as a pairwise identifier for this client (clp-01 §3.2): never the user's site id."
+        },
+        "exp": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "iat": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "accounts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SteamId"
+          },
+          "description": "The Steam accounts the grant covers, when a scope is per account."
+        }
+      }
+    },
+    "Inventory": {
+      "type": "object",
+      "required": [
+        "steamid",
+        "freshness",
+        "private_copy"
+      ],
+      "properties": {
+        "steamid": {
+          "$ref": "#/$defs/SteamId"
+        },
+        "freshness": {
+          "$ref": "#/$defs/Freshness"
+        },
+        "num_backpack_slots": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SteamItem"
+          },
+          "description": "Absent when the state is private or unknown (and the caller may not see a private copy)."
+        },
+        "private_copy": {
+          "type": "boolean",
+          "description": "True when the items come from a private copy the caller may see only by the owner's consent (clp-02 §6)."
+        }
+      },
+      "description": "An inventory as clp/1 serves it natively: the same Steam items, with their freshness and the account's state."
+    },
+    "InventoryChange": {
+      "type": "object",
+      "required": [
+        "cursor",
+        "steamid",
+        "kind",
+        "at",
+        "source",
+        "snapshot"
+      ],
+      "properties": {
+        "cursor": {
+          "$ref": "#/$defs/Cursor"
+        },
+        "steamid": {
+          "$ref": "#/$defs/SteamId"
+        },
+        "kind": {
+          "$ref": "#/$defs/ChangeKind"
+        },
+        "at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When it happened, as well as the server knows: between window_lo and at when it was found by comparing two\nsnapshots."
+        },
+        "window_lo": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "asset_id": {
+          "$ref": "#/$defs/AssetId"
+        },
+        "original_id": {
+          "$ref": "#/$defs/AssetId"
+        },
+        "previous_asset_id": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/AssetId"
+            }
+          ],
+          "description": "For modified: the asset id it replaced. For appeared after a trade: the id it had on the other side."
+        },
+        "item": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/SteamItem"
+            }
+          ],
+          "description": "For appeared and modified: the item as it now is."
+        },
+        "cause": {
+          "$ref": "#/$defs/ChangeCause"
+        },
+        "confidence": {
+          "type": "number",
+          "format": "float",
+          "description": "0 to 1."
+        },
+        "source": {
+          "$ref": "#/$defs/InventorySource"
+        },
+        "snapshot": {
+          "type": "integer",
+          "format": "int64",
+          "description": "The snapshot after this change."
+        }
+      },
+      "description": "One change in the feed. Changes are totally ordered per server by their cursor."
+    },
+    "InventorySource": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "string",
+          "enum": [
+            "steam_web_api",
+            "steam_community",
+            "owner_credential",
+            "event_applied",
+            "partner_push",
+            "upload"
+          ]
+        }
+      ],
+      "description": "Where an inventory copy came from (registry: clp-11 §4.1)."
+    },
+    "ItemFacts": {
+      "type": "object",
+      "required": [
+        "look",
+        "tradable",
+        "sources"
+      ],
+      "properties": {
+        "look": {
+          "$ref": "#/$defs/Look"
+        },
+        "tradable": {
+          "type": "boolean"
+        },
+        "sales": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ObservedSale"
+          },
+          "description": "Observed public sales of this exact look that passed the settled arm's-length test (clp-04 §3.2)."
+        },
+        "listings": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/ListingSummary"
+            }
+          ],
+          "description": "Open public asks for this look at the time, counted."
+        },
+        "copies_known": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Public copies of this look the server knows of."
+        },
+        "moved_90d": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Copies seen changing hands in the last 90 days."
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/FactSource"
+          },
+          "description": "Where each fact came from (backpack.tf, steam_market, registry) and when it was read."
+        }
+      },
+      "description": "Facts: what was observed, each with its source and when. No model output ever appears here."
+    },
+    "ItemValuation": {
+      "type": "object",
+      "required": [
+        "quantity",
+        "facts"
+      ],
+      "properties": {
+        "ref": {
+          "type": "string"
+        },
+        "asset_id": {
+          "$ref": "#/$defs/AssetId"
+        },
+        "quantity": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "facts": {
+          "$ref": "#/$defs/ItemFacts"
+        },
+        "opinion": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/Opinion"
+            }
+          ],
+          "description": "Absent only when no provider answered in time (\"pending\" in the item's notes)."
+        },
+        "alternatives": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Opinion"
+          },
+          "description": "Other providers' opinions, when the caller asked several."
+        },
+        "owner_context": {
+          "$ref": "#/$defs/OwnerContext"
+        }
+      }
+    },
+    "KeyStack": {
+      "type": "object",
+      "required": [
+        "account",
+        "keys_free",
+        "locked",
+        "fishing"
+      ],
+      "properties": {
+        "account": {
+          "$ref": "#/$defs/SteamId"
+        },
+        "keys_free": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "locked": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "tradeofferid": {
+                "type": "string"
+              },
+              "keys": {
+                "type": "integer",
+                "format": "int32"
+              }
+            },
+            "required": [
+              "tradeofferid",
+              "keys"
+            ]
+          }
+        },
+        "fishing": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "tradeofferid": {
+                "type": "string"
+              },
+              "keys": {
+                "type": "integer",
+                "format": "int32"
+              },
+              "overlap_with": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "tradeofferid",
+              "keys",
+              "overlap_with"
+            ]
+          }
+        }
+      },
+      "description": "The key stack: which keys sit in which offers."
+    },
+    "KeysDecimal": {
+      "type": "string",
+      "pattern": "^-?[0-9]{1,12}(\\.[0-9]{1,6})?$",
+      "description": "A decimal amount of keys as a string, at most 6 decimal places (\"12.5\", \"0.055556\"). Never a JSON number."
+    },
+    "LedgerConfirmation.Answer": {
+      "type": "object",
+      "required": [
+        "statement",
+        "sig"
+      ],
+      "properties": {
+        "statement": {
+          "$ref": "#/$defs/LedgerConfirmation.AnswerStatement"
+        },
+        "sig": {
+          "type": "string"
+        }
+      }
+    },
+    "LedgerConfirmation.AnswerStatement": {
+      "type": "object",
+      "required": [
+        "v",
+        "kind",
+        "nonce",
+        "probe",
+        "holds",
+        "at",
+        "key"
+      ],
+      "properties": {
+        "v": {
+          "type": "number",
+          "enum": [
+            1
+          ]
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "answer"
+          ]
+        },
+        "nonce": {
+          "type": "string"
+        },
+        "probe": {
+          "type": "string"
+        },
+        "holds": {
+          "type": "boolean"
+        },
+        "matches": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "boolean"
+          },
+          "description": "Only when holds: per asked label, whether the value matches (Steam facts only: trade.*, party.*, asset.*)."
+        },
+        "at": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "key": {
+          "type": "string"
+        },
+        "log_index": {
+          "type": "integer",
+          "format": "int64",
+          "description": "A \"holds\" answer's index in the answering ledger's log: signed, so a verifier with the log's\ninclusion proof can place it before a key's revocation. A \"no\" is not logged and has none."
+        }
+      },
+      "description": "The answer's signed statement. holds is false both for a trade the ledger never saw and for one whose book\ndid not opt in: the two are indistinguishable."
+    },
+    "LedgerConfirmation.ConsistencyProof": {
+      "type": "object",
+      "required": [
+        "first",
+        "second",
+        "path"
+      ],
+      "properties": {
+        "first": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "second": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "path": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "LedgerConfirmation.DisclosedFact": {
+      "type": "object",
+      "required": [
+        "label",
+        "value",
+        "salt",
+        "index",
+        "path"
+      ],
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "value": {},
+        "salt": {
+          "type": "string",
+          "description": "32 bytes."
+        },
+        "index": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "path": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "RFC 9162 audit path to the statement's root, nearest sibling first."
+        }
+      },
+      "description": "One revealed fact: its leaf is SHA-256(0x00 || \"lcp/1/leaf\\0\" || salt || canonical JSON [label, value])."
+    },
+    "LedgerConfirmation.Disclosure": {
+      "type": "object",
+      "required": [
+        "statement",
+        "sig",
+        "disclosed"
+      ],
+      "properties": {
+        "statement": {
+          "$ref": "#/$defs/LedgerConfirmation.Statement"
+        },
+        "sig": {
+          "type": "string"
+        },
+        "disclosed": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/LedgerConfirmation.DisclosedFact"
+          }
+        }
+      },
+      "description": "A disclosure: the signed statement and the facts its holder chose to reveal."
+    },
+    "LedgerConfirmation.Discovery": {
+      "type": "object",
+      "required": [
+        "protocol",
+        "log_origin",
+        "keys_url",
+        "checkpoint_url",
+        "entries_url",
+        "inclusion_url",
+        "consistency_url",
+        "confirm_url"
+      ],
+      "properties": {
+        "protocol": {
+          "type": "string",
+          "enum": [
+            "lcp/1"
+          ]
+        },
+        "log_origin": {
+          "type": "string"
+        },
+        "keys_url": {
+          "type": "string"
+        },
+        "checkpoint_url": {
+          "type": "string"
+        },
+        "entries_url": {
+          "type": "string"
+        },
+        "inclusion_url": {
+          "type": "string"
+        },
+        "consistency_url": {
+          "type": "string"
+        },
+        "confirm_url": {
+          "type": "string"
+        },
+        "notaries_url": {
+          "type": "string",
+          "description": "The notary registry (lcp/1 section 8)."
+        }
+      },
+      "description": "GET /.well-known/ledger-confirmation: where a ledger's endpoints are."
+    },
+    "LedgerConfirmation.Entry": {
+      "type": "object",
+      "required": [
+        "id",
+        "rev",
+        "tier",
+        "statement",
+        "sig",
+        "log_index",
+        "first_index",
+        "revoked",
+        "records"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "rev": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "tier": {
+          "$ref": "#/$defs/LedgerConfirmation.Tier"
+        },
+        "statement": {
+          "$ref": "#/$defs/LedgerConfirmation.Statement"
+        },
+        "sig": {
+          "type": "string"
+        },
+        "log_index": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "first_index": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "revoked": {
+          "type": "boolean"
+        },
+        "revoked_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "revoked_reason": {
+          "type": "string"
+        },
+        "steam_proofs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/LedgerConfirmation.SteamProofRef"
+          },
+          "description": "Its Steam proofs, by hash and notary (the files are served only with a share that picked them)."
+        },
+        "records": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/LedgerConfirmation.LogRecord"
+          }
+        },
+        "head": {
+          "$ref": "#/$defs/LedgerConfirmation.TreeHead"
+        },
+        "inclusion": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/LedgerConfirmation.InclusionProof"
+            }
+          ],
+          "description": "The current revision in the newest head."
+        },
+        "anchored_head": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/LedgerConfirmation.TreeHead"
+            }
+          ],
+          "description": "The earliest head holding the first revision with a public anchor (attested, else pending)."
+        },
+        "anchored_inclusion": {
+          "$ref": "#/$defs/LedgerConfirmation.InclusionProof"
+        }
+      },
+      "description": "An entry as anyone may read it: every signed revision and log record, and the proofs of its place in the\nlog. Never a fact, an account or a party."
+    },
+    "LedgerConfirmation.InclusionProof": {
+      "type": "object",
+      "required": [
+        "index",
+        "tree_size",
+        "path"
+      ],
+      "properties": {
+        "index": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "tree_size": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "path": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "LedgerConfirmation.Key": {
+      "type": "object",
+      "required": [
+        "key_id",
+        "purpose",
+        "alg",
+        "public",
+        "not_before"
+      ],
+      "properties": {
+        "key_id": {
+          "type": "string"
+        },
+        "purpose": {
+          "type": "string",
+          "enum": [
+            "record",
+            "log"
+          ]
+        },
+        "alg": {
+          "type": "string",
+          "enum": [
+            "Ed25519"
+          ]
+        },
+        "public": {
+          "type": "string",
+          "description": "The 32-byte public key, base64."
+        },
+        "not_before": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "not_after": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Retired for new records from then; records signed inside the window stay valid."
+        },
+        "revoked_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Compromised from then: records logged under this key after it are void."
+        },
+        "revoked_reason": {
+          "type": "string"
+        },
+        "revoke_index": {
+          "type": "integer",
+          "format": "int64",
+          "description": "The log index of the key's revoke record: a record it signed stands only when logged before it (clp-05 §6 step 4)."
+        },
+        "void_from_index": {
+          "type": "integer",
+          "format": "int64",
+          "description": "the log size its revoke record voids from (the last head anchored before the compromise): a record\nit signed stands only when logged below it too. Absent: the revoke record's own index bounds it."
+        },
+        "note_verifier": {
+          "type": "string",
+          "description": "A log key's C2SP signed-note verifier string (name+hash+base64 key)."
+        }
+      },
+      "description": "One Ed25519 key of a ledger. A record key signs statements and answers; a log key signs tree heads."
+    },
+    "LedgerConfirmation.KeySet": {
+      "type": "object",
+      "required": [
+        "protocol",
+        "log_origin",
+        "keys"
+      ],
+      "properties": {
+        "protocol": {
+          "type": "string",
+          "enum": [
+            "lcp/1"
+          ]
+        },
+        "log_origin": {
+          "type": "string",
+          "description": "The checkpoints' origin line, and the log key's note name."
+        },
+        "keys": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/LedgerConfirmation.Key"
+          }
+        }
+      }
+    },
+    "LedgerConfirmation.LogRecord": {
+      "type": "object",
+      "required": [
+        "idx",
+        "kind",
+        "statement",
+        "sig",
+        "logged_at"
+      ],
+      "properties": {
+        "idx": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "entry",
+            "withdraw",
+            "revoke",
+            "key",
+            "notary"
+          ]
+        },
+        "statement": {
+          "type": "object",
+          "additionalProperties": {}
+        },
+        "sig": {
+          "type": "string"
+        },
+        "logged_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "inclusion": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/LedgerConfirmation.InclusionProof"
+            }
+          ],
+          "description": "In an entry's answer: this record's inclusion in the newest head."
+        }
+      },
+      "description": "A record in the log: an entry's revision, a withdrawn share, a revoked entry or a key event, with its\nsignature. Its leaf is SHA-256(0x00 || canonical JSON {statement, sig})."
+    },
+    "LedgerConfirmation.Notary": {
+      "type": "object",
+      "required": [
+        "id",
+        "alg",
+        "public",
+        "operator",
+        "operator_kind",
+        "runs",
+        "software",
+        "not_before",
+        "first_index",
+        "log_index"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "alg": {
+          "type": "string",
+          "enum": [
+            "secp256k1"
+          ]
+        },
+        "public": {
+          "type": "string",
+          "description": "Compressed SEC1 public key, hex: what a TLSNotary presentation names its notary by."
+        },
+        "operator": {
+          "type": "string"
+        },
+        "operator_kind": {
+          "type": "string",
+          "enum": [
+            "us",
+            "independent"
+          ],
+          "description": "us: the ledger runs it; independent: anyone else."
+        },
+        "runs": {
+          "type": "string",
+          "description": "Where its software runs, in words."
+        },
+        "software": {
+          "type": "string"
+        },
+        "endpoint": {
+          "type": "string",
+          "description": "host:port provers reach it at."
+        },
+        "tee": {
+          "$ref": "#/$defs/LedgerConfirmation.NotaryTee"
+        },
+        "not_before": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "not_after": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Retired: sessions from then on do not count."
+        },
+        "revoked_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Compromised from then: its proofs of later sessions, and proofs logged after the revocation, are void."
+        },
+        "revoked_reason": {
+          "type": "string"
+        },
+        "first_index": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "log_index": {
+          "type": "integer",
+          "format": "int64"
+        }
+      },
+      "description": "One notary in the registry. Every change is a \"notary\" record in the log (log_index: the newest)."
+    },
+    "LedgerConfirmation.NotaryPolicy": {
+      "type": "object",
+      "required": [
+        "k",
+        "labels",
+        "server_name",
+        "tlsn"
+      ],
+      "properties": {
+        "k": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Distinct independent operators for k_of_n."
+        },
+        "labels": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "server_name": {
+          "type": "string",
+          "description": "The only server a proof may be of."
+        },
+        "tlsn": {
+          "type": "string"
+        }
+      }
+    },
+    "LedgerConfirmation.NotaryRegistry": {
+      "type": "object",
+      "required": [
+        "protocol",
+        "notaries",
+        "policy"
+      ],
+      "properties": {
+        "protocol": {
+          "type": "string",
+          "enum": [
+            "lcp/1"
+          ]
+        },
+        "notaries": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/LedgerConfirmation.Notary"
+          }
+        },
+        "policy": {
+          "$ref": "#/$defs/LedgerConfirmation.NotaryPolicy"
+        }
+      },
+      "description": "GET /.well-known/assured-notaries.json: every notary whose attestations the ledger accepts or did."
+    },
+    "LedgerConfirmation.NotaryTee": {
+      "type": "object",
+      "required": [
+        "kind",
+        "measurement"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "sgx-dcap",
+            "tdx",
+            "sev-snp",
+            "nitro"
+          ]
+        },
+        "measurement": {
+          "type": "string",
+          "description": "MRENCLAVE or the launch measurement, hex."
+        },
+        "quote": {
+          "type": "string",
+          "description": "The raw quote, base64, so anyone can check it again."
+        },
+        "report_data": {
+          "type": "string"
+        },
+        "build": {
+          "type": "string",
+          "description": "The reproducible build the measurement comes from."
+        },
+        "verified_at": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "verified_by": {
+          "type": "string"
+        }
+      },
+      "description": "A notary's TEE evidence. Counts as TEE only once the ledger checked the quote (verified_at)."
+    },
+    "LedgerConfirmation.Question": {
+      "type": "object",
+      "required": [
+        "v",
+        "nonce",
+        "probe",
+        "facts"
+      ],
+      "properties": {
+        "v": {
+          "type": "number",
+          "enum": [
+            1
+          ]
+        },
+        "nonce": {
+          "type": "string",
+          "description": "32 random bytes, fresh per question."
+        },
+        "probe": {
+          "type": "string"
+        },
+        "facts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/LedgerConfirmation.QuestionFact"
+          }
+        }
+      },
+      "description": "\"Do you hold this trade with these facts?\" The trade is named by its probe,\nSHA-256(\"lcp/1/probe\\0\" || canonical JSON [tradeid, party_lo, party_hi]), never its id."
+    },
+    "LedgerConfirmation.QuestionFact": {
+      "type": "object",
+      "required": [
+        "label",
+        "digest"
+      ],
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "digest": {
+          "type": "string",
+          "description": "SHA-256(\"lcp/1/fact\\0\" || nonce || canonical JSON [label, value])."
+        }
+      }
+    },
+    "LedgerConfirmation.Statement": {
+      "type": "object",
+      "required": [
+        "v",
+        "kind",
+        "id",
+        "rev",
+        "key",
+        "tier",
+        "source",
+        "fetched_at",
+        "issued_at",
+        "backfilled",
+        "n",
+        "root"
+      ],
+      "properties": {
+        "v": {
+          "type": "number",
+          "enum": [
+            1
+          ]
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "entry"
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "rev": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "key": {
+          "type": "string",
+          "description": "The record key that signed it."
+        },
+        "tier": {
+          "$ref": "#/$defs/LedgerConfirmation.Tier"
+        },
+        "source": {
+          "type": "string",
+          "description": "What the facts came from, e.g. IEconService/GetTradeHistory."
+        },
+        "fetched_at": {
+          "type": "integer",
+          "format": "int64",
+          "description": "When the ledger fetched the trade (its word)."
+        },
+        "issued_at": {
+          "type": "integer",
+          "format": "int64",
+          "description": "When this revision was signed and logged."
+        },
+        "first_issued_at": {
+          "type": "integer",
+          "format": "int64",
+          "description": "The first revision's issued_at."
+        },
+        "backfilled": {
+          "type": "boolean",
+          "description": "Logged more than a day after it was fetched: the log vouches only from issued_at on."
+        },
+        "control": {
+          "type": "string",
+          "enum": [
+            "steam_openid",
+            "steam_session"
+          ],
+          "description": "How the ledger knew the account was its user's: steam_openid (signed in to the ledger with Steam) or\nsteam_session (a stored Steam session for that account, valid when the trade was fetched)."
+        },
+        "steam": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/LedgerConfirmation.SteamBacking"
+            }
+          ],
+          "description": "A steam_proven revision only: its proofs and what backs them."
+        },
+        "layout": {
+          "type": "number",
+          "enum": [
+            2
+          ],
+          "description": "The leaf layout (lcp/1.1): absent for lcp/1.0 (one leaf per asset, n a multiple of 8); 2 puts every key and metal\nin one asset.currency leaf and pads n to a power of two, at least 16, so n never counts the price."
+        },
+        "n": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Leaves in the tree: a multiple of 8 (no layout), or a power of two of at least 16 (layout 2)."
+        },
+        "root": {
+          "type": "string"
+        }
+      },
+      "description": "The signed statement of an entry's revision: names the salted Merkle root of the trade's facts, nothing else.\nSigned as Ed25519(\"lcp/1/statement\\0\" || canonical JSON of this object)."
+    },
+    "LedgerConfirmation.SteamBacking": {
+      "type": "object",
+      "required": [
+        "by",
+        "ours",
+        "independent",
+        "tee",
+        "k",
+        "notaries",
+        "proofs",
+        "server",
+        "request"
+      ],
+      "properties": {
+        "by": {
+          "type": "string",
+          "enum": [
+            "ours",
+            "independent",
+            "k_of_n",
+            "tee"
+          ]
+        },
+        "ours": {
+          "type": "boolean"
+        },
+        "independent": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Distinct independent operators among the counting proofs."
+        },
+        "tee": {
+          "type": "boolean"
+        },
+        "k": {
+          "type": "integer",
+          "format": "int32",
+          "description": "The policy's k for k_of_n."
+        },
+        "notaries": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Registry ids of the notaries of the counting proofs."
+        },
+        "proofs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "SHA-256 (hex) of each counting presentation file."
+        },
+        "server": {
+          "type": "string"
+        },
+        "request": {
+          "type": "string"
+        }
+      },
+      "description": "What backs a steam_proven revision (lcp/1 section 8): ours (the ledger's own notary alone: a forgery needs the\nledger and the trader together), independent (at least one other operator), k_of_n (k distinct independent\noperators, each its own session), tee (a notary whose TEE attestation the ledger checked)."
+    },
+    "LedgerConfirmation.SteamProofRef": {
+      "type": "object",
+      "required": [
+        "sha256",
+        "notary_id",
+        "session_at",
+        "bytes"
+      ],
+      "properties": {
+        "sha256": {
+          "type": "string"
+        },
+        "notary_id": {
+          "type": "string"
+        },
+        "session_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "bytes": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "log_index": {
+          "type": "integer",
+          "format": "int64",
+          "description": "The revision that first named it."
+        }
+      },
+      "description": "An entry's Steam proof as anyone may see it: never a fact."
+    },
+    "LedgerConfirmation.Tier": {
+      "type": "string",
+      "enum": [
+        "ledger_assured",
+        "other_side_seen",
+        "double_ledgered",
+        "steam_proven"
+      ],
+      "description": "The tiers, weakest first: signed by the ledger; the partner's side seen by the ledger's own scans; both\nparties' ledgers hold the trade and the partner's opted in; a TLSNotary proof of the platform's own answer, from\nnotaries in the ledger's registry, holds the same facts (the statement's steam says what backs it)."
+    },
+    "LedgerConfirmation.TreeHead": {
+      "type": "object",
+      "required": [
+        "size",
+        "root",
+        "note",
+        "key_id",
+        "at",
+        "ots_state",
+        "anchored_digest"
+      ],
+      "properties": {
+        "size": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "root": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string",
+          "description": "The C2SP checkpoint, signed by the log key (a signed note)."
+        },
+        "key_id": {
+          "type": "string"
+        },
+        "at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "ots_state": {
+          "type": "string",
+          "enum": [
+            "none",
+            "off",
+            "pending",
+            "claimed",
+            "attested",
+            "failed"
+          ],
+          "description": "OpenTimestamps: none, off (anchoring switched off), pending (calendars only), claimed (a calendar names a\nBitcoin block, not yet checked against the block's header), attested (the Merkle root was found in that block's\nheader), failed."
+        },
+        "ots_block": {
+          "type": "integer",
+          "format": "int32",
+          "description": "The checked block: set only when ots_state is attested."
+        },
+        "ots_note": {
+          "type": "string",
+          "description": "Why a head is claimed, pending or failed, in words (e.g. \"a calendar says block N (not yet checked ...)\")."
+        },
+        "ots_calendars": {
+          "type": "integer",
+          "format": "int32",
+          "description": "How many calendars accepted the head (one alone is said)."
+        },
+        "ots_submitted_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "ots_upgraded_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "anchored_digest": {
+          "type": "string",
+          "description": "What was anchored: SHA-256 of the whole signed note."
+        }
+      },
+      "description": "A signed tree head and its public anchor."
+    },
+    "LimitTier": {
+      "type": "object",
+      "required": [
+        "tier",
+        "policies"
+      ],
+      "properties": {
+        "tier": {
+          "type": "string",
+          "description": "anonymous, api_key, partner, user."
+        },
+        "policies": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "per_minute": {
+                "type": "integer",
+                "format": "int32"
+              },
+              "per_day": {
+                "type": "integer",
+                "format": "int32"
+              }
+            },
+            "required": [
+              "per_minute",
+              "per_day"
+            ]
+          },
+          "description": "Requests per minute and per day, per policy name (RateLimit-Policy names, clp-00 §10)."
+        }
+      }
+    },
+    "ListingSummary": {
+      "type": "object",
+      "required": [
+        "asks",
+        "bids",
+        "read_at"
+      ],
+      "properties": {
+        "asks": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "lowest_ask": {
+          "$ref": "#/$defs/Amount"
+        },
+        "bids": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "highest_bid": {
+          "$ref": "#/$defs/Amount"
+        },
+        "read_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "Look": {
+      "type": "object",
+      "required": [
+        "defindex",
+        "quality"
+      ],
+      "properties": {
+        "defindex": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "quality": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "elevated_quality": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "effect": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "killstreak_tier": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "sheen": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "killstreaker": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "spells": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Spell names as Steam's attribute values decode (registry: clp-11 §4.7)."
+        },
+        "paint": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "paint_kit": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "wear": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "australium": {
+          "type": "boolean"
+        },
+        "festivized": {
+          "type": "boolean"
+        },
+        "craftable": {
+          "type": "boolean"
+        },
+        "craft_number": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "crate_series": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "sku": {
+          "type": "string",
+          "description": "The tf2-sku string of this look, when it has one."
+        },
+        "name": {
+          "type": "string",
+          "description": "The display name the ledger reads for it (not authoritative)."
+        }
+      },
+      "description": "Steam's quality-independent description of what an item is, as both sides of a trade agree on it. The sku is\nthe community string form (tf2-sku): \"defindex;quality[;u<effect>][;australium][;uncraftable][;kt-<tier>]...\""
+    },
+    "LookAggregate": {
+      "type": "object",
+      "required": [
+        "look_slug",
+        "window_days",
+        "state",
+        "k"
+      ],
+      "properties": {
+        "look_slug": {
+          "type": "string"
+        },
+        "window_days": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "sharers": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Distinct ledgers other than the caller's. Absent below k (the look shows nothing then)."
+        },
+        "trades": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "range": {
+          "type": "object",
+          "properties": {
+            "low": {
+              "$ref": "#/$defs/KeysDecimal"
+            },
+            "high": {
+              "$ref": "#/$defs/KeysDecimal"
+            }
+          },
+          "required": [
+            "low",
+            "high"
+          ],
+          "description": "The middle half, rounded outward to a coarse step: only for a caller who shares a deal part."
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "open",
+            "counts_only",
+            "below_k"
+          ],
+          "description": "\"open\" (k met, range shown), \"counts_only\" (k met, caller does not share), \"below_k\"."
+        },
+        "k": {
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      "description": "A k-anonymous aggregate of other sharers' trades of one look (clp-06 §4). Never a trade."
+    },
+    "LookIntel": {
+      "type": "object",
+      "required": [
+        "look_slug",
+        "held",
+        "trades"
+      ],
+      "properties": {
+        "look_slug": {
+          "type": "string"
+        },
+        "held": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Unit"
+          }
+        },
+        "trades": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Trade"
+          }
+        },
+        "last_bought": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/Amount"
+            }
+          ],
+          "description": "The owner's last buy and sell of the look, and their basis now."
+        },
+        "last_sold": {
+          "$ref": "#/$defs/Amount"
+        },
+        "basis_held": {
+          "$ref": "#/$defs/Amount"
+        }
+      },
+      "description": "The owner's own history with one look. Private."
+    },
+    "Me": {
+      "type": "object",
+      "required": [
+        "sub",
+        "steam_accounts",
+        "has_book",
+        "scopes"
+      ],
+      "properties": {
+        "sub": {
+          "type": "string",
+          "description": "Pairwise subject for the caller (a site session sees its own stable id)."
+        },
+        "display_name": {
+          "type": "string"
+        },
+        "steam_accounts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SteamId"
+          },
+          "description": "Steam accounts this user proved control of (Steam OpenID or a stored session)."
+        },
+        "has_book": {
+          "type": "boolean",
+          "description": "Has a ledger book."
+        },
+        "scopes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Scopes of the credential making this call."
+        }
+      },
+      "description": "The signed-in user as their own session sees them."
+    },
+    "MyAssociation": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "members",
+        "source",
+        "standing",
+        "provenance",
+        "evidence",
+        "updated_at",
+        "status",
+        "shared"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/AssociationKind"
+        },
+        "members": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AssociationMember"
+          }
+        },
+        "service": {
+          "type": "string",
+          "description": "A service by name (gladiator.tf, marketplace.tf), when one is involved."
+        },
+        "valid_from": {
+          "type": "string",
+          "format": "date"
+        },
+        "valid_to": {
+          "type": "string",
+          "format": "date"
+        },
+        "source": {
+          "type": "string",
+          "enum": [
+            "suggested",
+            "inferred",
+            "self_declared"
+          ],
+          "description": "suggested, inferred, self_declared."
+        },
+        "standing": {
+          "type": "string",
+          "enum": [
+            "accepted",
+            "declared",
+            "withdrawn"
+          ],
+          "description": "accepted, or pending-but-counted (a shared self-declaration); \"withdrawn\" only in the export, for one that\nstopped counting (mirrors drop it)."
+        },
+        "provenance": {
+          "type": "string",
+          "description": "In words: \"Suggested by a trader, accepted by a reviewer\"."
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          },
+          "description": "Public pages anyone can open, at most five."
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When it last changed status or window (the dataset's version marker)."
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "accepted",
+            "rejected",
+            "withdrawn"
+          ]
+        },
+        "shared": {
+          "type": "boolean"
+        },
+        "rejection_reason": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "description": "The suggester's own view of a suggestion."
+    },
+    "NotarySettings": {
+      "type": "object",
+      "required": [
+        "corroborate",
+        "reveal_partner"
+      ],
+      "properties": {
+        "corroborate": {
+          "type": "boolean",
+          "description": "Let this book's trades count as anonymous corroboration in confirmation answers."
+        },
+        "reveal_partner": {
+          "type": "boolean",
+          "description": "Allow naming this book's accounts on counterparties' shares."
+        }
+      }
+    },
+    "NotaryShare": {
+      "type": "object",
+      "required": [
+        "id",
+        "created_at",
+        "withdrawn",
+        "proof",
+        "entry"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "withdrawn": {
+          "type": "boolean"
+        },
+        "withdrawn_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "proof": {
+          "$ref": "#/$defs/LedgerConfirmation.Disclosure"
+        },
+        "entry": {
+          "$ref": "#/$defs/LedgerConfirmation.Entry"
+        },
+        "steam_proofs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/LedgerConfirmation.SteamProofRef"
+          }
+        }
+      },
+      "description": "A share of an entry as a recipient sees it: the disclosure, the entry's public log record, the Steam proofs the\nowner picked. Withdrawn shares answer 410."
+    },
+    "ObservedSale": {
+      "type": "object",
+      "required": [
+        "at",
+        "price",
+        "verdict",
+        "source"
+      ],
+      "properties": {
+        "at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "price": {
+          "$ref": "#/$defs/Amount"
+        },
+        "verdict": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "sale",
+                "settling"
+              ]
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "description": "\"sale\" (settled, arm's length), \"settling\" (younger than the settle window), counted only as such."
+        },
+        "source": {
+          "type": "string",
+          "description": "Where the price was seen: an ask that was filled (bp.tf listing), a market sale, a shared ledger deal."
+        }
+      }
+    },
+    "Offer": {
+      "type": "object",
+      "required": [
+        "tradeofferid",
+        "account",
+        "partner",
+        "state",
+        "is_our_offer",
+        "created_at",
+        "updated_at",
+        "items_to_give",
+        "items_to_receive",
+        "bot_mode"
+      ],
+      "properties": {
+        "tradeofferid": {
+          "type": "string"
+        },
+        "account": {
+          "$ref": "#/$defs/SteamId"
+        },
+        "partner": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/SteamId"
+            }
+          ],
+          "description": "Private to the owner."
+        },
+        "state": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Steam's ETradeOfferState: 2 active, 3 accepted, 6 canceled, 7 declined, 9 needs confirmation, ..."
+        },
+        "is_our_offer": {
+          "type": "boolean"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "items_to_give": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TradeAsset"
+          }
+        },
+        "items_to_receive": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TradeAsset"
+          }
+        },
+        "message": {
+          "type": "string"
+        },
+        "priority": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "lock",
+                "fish"
+              ]
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "description": "The key-stack priority the owner gave it."
+        },
+        "funding": {
+          "type": "string",
+          "description": "\"funded\", \"underfunded\" (another offer drew the same keys), \"unfunded\"."
+        },
+        "bot_mode": {
+          "type": "string",
+          "enum": [
+            "propose",
+            "act"
+          ],
+          "description": "Who may act on it: propose (default) or act (consented scopes run without asking each time)."
+        },
+        "risk": {
+          "$ref": "#/$defs/PartnerRisk"
+        }
+      },
+      "description": "An offer as Steam's IEconService/GetTradeOffers shows it, with the ledger's reading."
+    },
+    "Opinion": {
+      "type": "object",
+      "required": [
+        "provider",
+        "provider_version",
+        "method",
+        "bucket",
+        "confidence",
+        "computed_at"
+      ],
+      "properties": {
+        "provider": {
+          "type": "string"
+        },
+        "provider_version": {
+          "type": "string"
+        },
+        "value": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/KeysDecimal"
+            }
+          ],
+          "description": "The estimate in keys. \"0\" for untradable (no value). Absent when unpriced."
+        },
+        "low": {
+          "$ref": "#/$defs/KeysDecimal"
+        },
+        "high": {
+          "$ref": "#/$defs/KeysDecimal"
+        },
+        "method": {
+          "$ref": "#/$defs/ValueMethod"
+        },
+        "bucket": {
+          "$ref": "#/$defs/ValueBucket"
+        },
+        "confidence": {
+          "$ref": "#/$defs/Confidence"
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ValueComponent"
+          }
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "computed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "explain_url": {
+          "type": "string",
+          "format": "uri",
+          "description": "A link a human can follow to the provider's own working for this look."
+        },
+        "liquidity": {
+          "type": "string",
+          "description": "The provider's reading of how readily the look sells: \"high\", \"medium\", \"low\", \"none\" (opinion)."
+        },
+        "movement_30d": {
+          "type": "string",
+          "description": "The provider's reading of the price's movement over 30 days, as a signed decimal fraction (\"-0.05\")."
+        },
+        "prices_version": {
+          "type": "string",
+          "description": "The provider's price-data version the opinion came from (changes when its prices change)."
+        }
+      },
+      "description": "Opinion: one provider's estimate, labelled as such."
+    },
+    "OwnerContext": {
+      "type": "object",
+      "properties": {
+        "unit_id": {
+          "$ref": "#/$defs/AssetId"
+        },
+        "acquired_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "basis": {
+          "$ref": "#/$defs/Amount"
+        },
+        "basis_kind": {
+          "type": "string"
+        }
+      },
+      "description": "The owner's own context: private, only on their own valuation with ledger:read."
+    },
+    "OwnerEntry": {
+      "type": "object",
+      "required": [
+        "id",
+        "account",
+        "tradeid",
+        "rev",
+        "tier",
+        "issued_at",
+        "fetched_at",
+        "backfilled",
+        "shares",
+        "facts",
+        "groups",
+        "partner_allows"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "account": {
+          "$ref": "#/$defs/SteamId"
+        },
+        "tradeid": {
+          "type": "string"
+        },
+        "rev": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "tier": {
+          "$ref": "#/$defs/LedgerConfirmation.Tier"
+        },
+        "issued_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "fetched_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "backfilled": {
+          "type": "boolean"
+        },
+        "revoked_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "shares": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "facts": {
+          "type": "object",
+          "additionalProperties": {},
+          "description": "The entry's facts by label (the owner may see them all)."
+        },
+        "groups": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "description": "The fact groups a share may pick: look, price, date, trade_id, my_steamid, partner, asset_ids."
+        },
+        "partner_allows": {
+          "type": "boolean",
+          "description": "Whether the counterparty allows naming them (their own consent, checked whenever a share is served)."
+        }
+      },
+      "description": "An entry as its owner sees it. Private."
+    },
+    "PartUse": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "string",
+          "enum": [
+            "aggregate",
+            "pricing"
+          ]
+        }
+      ],
+      "description": "What a shared part's rows may be used for (registry: clp-11 §4.18)."
+    },
+    "PartnerRisk": {
+      "type": "object",
+      "required": [
+        "words",
+        "bans",
+        "read_at"
+      ],
+      "properties": {
+        "words": {
+          "type": "string",
+          "description": "\"low\", \"elevated\", \"high\", \"unknown\": the registry's risk model in words."
+        },
+        "score": {
+          "type": "number",
+          "format": "float",
+          "description": "0..1, the model's score, for clients that rank."
+        },
+        "bans": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "description": "steam_vac, steam_game, steam_community, steam_trade, backpack_tf, steamrep, marketplace_tf, ...(registry: clp-11 §4.21)."
+              },
+              "since": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "source": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "source"
+            ]
+          }
+        },
+        "account_age_days": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "associations": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Counted public associations naming the partner (clp-07)."
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The owner's private notes on the partner (owner only)."
+        },
+        "read_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "description": "What the ledger knows of a counterparty's risk, in words and bans. Signals, never a verdict."
+    },
+    "PortableRecord": {
+      "type": "object",
+      "required": [
+        "type",
+        "key",
+        "data"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "\"header\", \"account\", \"trade\", \"event\", \"deal\", \"cash_deal\", \"correction\", \"era_mark\", \"unit\"."
+        },
+        "key": {
+          "type": "string",
+          "description": "The record's natural key: idempotent across imports (clp-03 §8.3)."
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": {},
+          "description": "The record, shaped as the matching model (Trade, BookEvent)."
+        },
+        "clp": {
+          "type": "string",
+          "enum": [
+            "1"
+          ],
+          "description": "For a header: the format version and counts."
+        }
+      },
+      "description": "One record of the portable format (clp-jsonl/1), one per line. The first line is a header."
+    },
+    "ProblemDetails": {
+      "type": "object",
+      "required": [
+        "type",
+        "title",
+        "status",
+        "code"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "format": "uri"
+        },
+        "title": {
+          "type": "string"
+        },
+        "status": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "detail": {
+          "type": "string"
+        },
+        "instance": {
+          "type": "string"
+        },
+        "code": {
+          "type": "string",
+          "description": "The registered short code, e.g. \"inventory-private\"."
+        },
+        "retry_after": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Seconds to wait, when the problem is a limit or a not-yet. Mirrors Retry-After."
+        },
+        "steam_status": {
+          "type": "integer",
+          "format": "int32",
+          "description": "For an error that came from Steam: Steam's EResult (or GetPlayerItems status) as it answered."
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/FieldError"
+          },
+          "description": "Per-field errors of a rejected body."
+        }
+      },
+      "description": "RFC 9457 problem details. `type` is a URI from the problem-type registry (clp-11 §3); `code` repeats its last\npath segment for clients that switch on a string."
+    },
+    "ProfileRow": {
+      "type": "object",
+      "required": [
+        "kind",
+        "value"
+      ],
+      "properties": {
+        "kind": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "assured_since",
+                "volume",
+                "best_trades",
+                "highlights",
+                "rarest_spells"
+              ]
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "value": {}
+      },
+      "description": "A public profile row the owner ticked (registry: clp-11 §4.19)."
+    },
+    "ProfileUpdate": {
+      "type": "object",
+      "required": [
+        "handle",
+        "rows"
+      ],
+      "properties": {
+        "handle": {
+          "type": "string"
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "best_trades": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "highlights": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "boards": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "Proposal": {
+      "type": "object",
+      "required": [
+        "id",
+        "request",
+        "state"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "request": {
+          "$ref": "#/$defs/ProposalRequest"
+        },
+        "check": {
+          "type": "object",
+          "additionalProperties": {},
+          "description": "The deal check: both sides valued (facts and opinion, as clp-04)."
+        },
+        "risk": {
+          "$ref": "#/$defs/PartnerRisk"
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "draft",
+            "sent",
+            "refused"
+          ],
+          "description": "draft, sent (with tradeofferid), refused (why)."
+        },
+        "tradeofferid": {
+          "type": "string"
+        },
+        "refusal": {
+          "$ref": "#/$defs/ProblemDetails"
+        },
+        "steam_url": {
+          "type": "string",
+          "format": "uri",
+          "description": "A Steam link a person opens to send or review it."
+        }
+      }
+    },
+    "ProposalRequest": {
+      "type": "object",
+      "required": [
+        "account",
+        "partner",
+        "give",
+        "receive"
+      ],
+      "properties": {
+        "account": {
+          "$ref": "#/$defs/SteamId"
+        },
+        "partner": {
+          "$ref": "#/$defs/SteamId"
+        },
+        "trade_token": {
+          "type": "string",
+          "description": "The partner's trade URL token, when sending to a non-friend."
+        },
+        "give": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AssetId"
+          }
+        },
+        "receive": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AssetId"
+          }
+        },
+        "message": {
+          "type": "string"
+        },
+        "priority": {
+          "type": "string",
+          "enum": [
+            "lock",
+            "fish"
+          ]
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "propose",
+            "act"
+          ],
+          "description": "\"propose\" (default): a draft a person sends. \"act\": act now through the bot where a consented scope covers it(clp-08 §3.2): a new offer to a third party is never covered, so act on one answers state \"refused\"."
+        }
+      },
+      "description": "A proposal: the ledger drafts an offer; a person sends it (or a consented bot sends it in act mode)."
+    },
+    "ProviderItem": {
+      "type": "object",
+      "required": [
+        "ref",
+        "look",
+        "quantity"
+      ],
+      "properties": {
+        "ref": {
+          "type": "string",
+          "description": "Opaque, per request."
+        },
+        "look": {
+          "$ref": "#/$defs/Look"
+        },
+        "quantity": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "facts": {
+          "$ref": "#/$defs/ItemFacts"
+        }
+      }
+    },
+    "ProviderItemOpinion": {
+      "type": "object",
+      "required": [
+        "ref",
+        "opinion"
+      ],
+      "properties": {
+        "ref": {
+          "type": "string"
+        },
+        "opinion": {
+          "$ref": "#/$defs/Opinion"
+        }
+      }
+    },
+    "ProviderRegistrationRequest": {
+      "type": "object",
+      "required": [
+        "name",
+        "endpoint",
+        "methodology_url",
+        "methods",
+        "supports_as_of",
+        "p95_ms",
+        "contact"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "endpoint": {
+          "type": "string",
+          "format": "uri"
+        },
+        "methodology_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "public_key": {
+          "type": "string"
+        },
+        "methods": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "supports_as_of": {
+          "type": "boolean"
+        },
+        "p95_ms": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "contact": {
+          "type": "string"
+        }
+      }
+    },
+    "ProviderUse": {
+      "type": "object",
+      "required": [
+        "provider",
+        "answered",
+        "latency_ms",
+        "timed_out"
+      ],
+      "properties": {
+        "provider": {
+          "type": "string"
+        },
+        "answered": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "latency_ms": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "timed_out": {
+          "type": "integer",
+          "format": "int32"
+        }
+      }
+    },
+    "ProviderValueRequest": {
+      "type": "object",
+      "required": [
+        "request_id",
+        "as_of",
+        "deadline",
+        "items"
+      ],
+      "properties": {
+        "request_id": {
+          "type": "string"
+        },
+        "as_of": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "deadline": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The provider must answer by then; late answers are dropped."
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ProviderItem"
+          }
+        }
+      },
+      "description": "What the server sends a provider: looks and the facts it already holds; never an account, a steamid, an asset\nid or an owner's basis (clp-04 §6.2)."
+    },
+    "ProviderValueResponse": {
+      "type": "object",
+      "required": [
+        "request_id",
+        "provider_version",
+        "items"
+      ],
+      "properties": {
+        "request_id": {
+          "type": "string"
+        },
+        "provider_version": {
+          "type": "string"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ProviderItemOpinion"
+          }
+        },
+        "sig": {
+          "type": "string",
+          "description": "Ed25519 over the canonical JSON of {request_id, provider_version, items}, base64 (clp-04 §6.4)."
+        }
+      }
+    },
+    "PublicAssociation": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "members",
+        "source",
+        "standing",
+        "provenance",
+        "evidence",
+        "updated_at"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/AssociationKind"
+        },
+        "members": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AssociationMember"
+          }
+        },
+        "service": {
+          "type": "string",
+          "description": "A service by name (gladiator.tf, marketplace.tf), when one is involved."
+        },
+        "valid_from": {
+          "type": "string",
+          "format": "date"
+        },
+        "valid_to": {
+          "type": "string",
+          "format": "date"
+        },
+        "source": {
+          "type": "string",
+          "enum": [
+            "suggested",
+            "inferred",
+            "self_declared"
+          ],
+          "description": "suggested, inferred, self_declared."
+        },
+        "standing": {
+          "type": "string",
+          "enum": [
+            "accepted",
+            "declared",
+            "withdrawn"
+          ],
+          "description": "accepted, or pending-but-counted (a shared self-declaration); \"withdrawn\" only in the export, for one that\nstopped counting (mirrors drop it)."
+        },
+        "provenance": {
+          "type": "string",
+          "description": "In words: \"Suggested by a trader, accepted by a reviewer\"."
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          },
+          "description": "Public pages anyone can open, at most five."
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When it last changed status or window (the dataset's version marker)."
+        }
+      },
+      "description": "An association as anyone may read it: no suggester, reviewer, note or reason."
+    },
+    "PublicProfile": {
+      "type": "object",
+      "required": [
+        "handle",
+        "rows",
+        "boards"
+      ],
+      "properties": {
+        "handle": {
+          "type": "string"
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ProfileRow"
+          }
+        },
+        "boards": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "Quota": {
+      "type": "object",
+      "required": [
+        "tier",
+        "policies"
+      ],
+      "properties": {
+        "tier": {
+          "type": "string"
+        },
+        "policies": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "remaining_minute": {
+                "type": "integer",
+                "format": "int32"
+              },
+              "remaining_day": {
+                "type": "integer",
+                "format": "int32"
+              },
+              "reset_seconds": {
+                "type": "integer",
+                "format": "int32"
+              }
+            },
+            "required": [
+              "remaining_minute",
+              "remaining_day",
+              "reset_seconds"
+            ]
+          }
+        }
+      },
+      "description": "The caller's current quota, as the RateLimit headers say it, for clients that prefer a body."
+    },
+    "RefreshAccepted": {
+      "type": "object",
+      "required": [
+        "state",
+        "freshness"
+      ],
+      "properties": {
+        "state": {
+          "type": "string",
+          "enum": [
+            "queued",
+            "fresh"
+          ],
+          "description": "\"queued\" or \"fresh\" (no read needed: the copy is within its window and no change is pending)."
+        },
+        "position": {
+          "type": "integer",
+          "format": "int32",
+          "description": "How many reads are ahead of it."
+        },
+        "eta": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the read is expected."
+        },
+        "freshness": {
+          "$ref": "#/$defs/Freshness"
+        }
+      }
+    },
+    "ReviewDecision": {
+      "type": "object",
+      "required": [
+        "decision"
+      ],
+      "properties": {
+        "decision": {
+          "type": "string",
+          "enum": [
+            "accept",
+            "reject",
+            "edit_window"
+          ]
+        },
+        "reason": {
+          "type": "string"
+        },
+        "valid_from": {
+          "type": "string",
+          "format": "date"
+        },
+        "valid_to": {
+          "type": "string",
+          "format": "date"
+        }
+      }
+    },
+    "Scope": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "string",
+          "enum": [
+            "inventory:read",
+            "ledger:read",
+            "ledger:write",
+            "offers",
+            "notary",
+            "share",
+            "valuation:read",
+            "shared:read"
+          ]
+        }
+      ],
+      "description": "OAuth 2.1 scopes (registry: clp-11 §4.2). A token carries only scopes the user granted, per account where the\nscope is per account (clp-01 §4)."
+    },
+    "SeenAnswer": {
+      "type": "object",
+      "required": [
+        "statement",
+        "sig"
+      ],
+      "properties": {
+        "statement": {
+          "type": "object",
+          "properties": {
+            "v": {
+              "type": "number",
+              "enum": [
+                1
+              ]
+            },
+            "kind": {
+              "type": "string",
+              "enum": [
+                "seen"
+              ]
+            },
+            "steamid": {
+              "$ref": "#/$defs/SteamId"
+            },
+            "asset_id": {
+              "$ref": "#/$defs/AssetId"
+            },
+            "original_id": {
+              "$ref": "#/$defs/AssetId"
+            },
+            "from": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "to": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "seen": {
+              "type": "boolean"
+            },
+            "first_seen": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "last_seen": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "at": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "key": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "v",
+            "kind",
+            "steamid",
+            "from",
+            "to",
+            "seen",
+            "at",
+            "key"
+          ]
+        },
+        "sig": {
+          "type": "string"
+        }
+      },
+      "description": "Signed by the server's record key (clp-05 §4) as an lcp/1-style statement, so a notary can keep it as evidence."
+    },
+    "SeenRequest": {
+      "type": "object",
+      "required": [
+        "steamid",
+        "from",
+        "to"
+      ],
+      "properties": {
+        "steamid": {
+          "$ref": "#/$defs/SteamId"
+        },
+        "asset_id": {
+          "$ref": "#/$defs/AssetId"
+        },
+        "original_id": {
+          "$ref": "#/$defs/AssetId"
+        },
+        "from": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "to": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "ServerConfiguration": {
+      "type": "object",
+      "required": [
+        "protocol",
+        "versions",
+        "classes",
+        "extensions",
+        "api_base",
+        "schemas",
+        "security_contact",
+        "limits"
+      ],
+      "properties": {
+        "protocol": {
+          "type": "string",
+          "description": "\"clp/1\"."
+        },
+        "versions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The minor revisions of clp/1 served, e.g. [\"1.0\"]."
+        },
+        "classes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Conformance classes claimed (registry: clp-11 §4.23): core, inventory, inventory-compat, feed, records,\nvaluation, provider, notary, notary-witness, sharing, associations, offers."
+        },
+        "extensions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Registered extensions served (clp-00 §6.3)."
+        },
+        "api_base": {
+          "type": "string",
+          "format": "uri",
+          "description": "Base URL of every /v1 path."
+        },
+        "oauth_metadata": {
+          "type": "string",
+          "format": "uri"
+        },
+        "notary_discovery": {
+          "type": "string",
+          "format": "uri",
+          "description": "lcp/1 discovery, when the notary class is claimed."
+        },
+        "steam_compat_base": {
+          "type": "string",
+          "format": "uri",
+          "description": "GetPlayerItems-compatible base (a host that serves /IEconItems_440/...)."
+        },
+        "schemas": {
+          "type": "string",
+          "format": "uri",
+          "description": "The JSON Schemas of this server's records."
+        },
+        "providers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Valuation providers this server routes to."
+        },
+        "security_contact": {
+          "type": "string",
+          "description": "Human contact for security reports (RFC 9116 security.txt is also served)."
+        },
+        "limits": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/LimitTier"
+          },
+          "description": "Documented limits per credential tier."
+        }
+      },
+      "description": "GET /.well-known/counter-ledger: what a server implements and where."
+    },
+    "ShareCreated": {
+      "type": "object",
+      "required": [
+        "id",
+        "url",
+        "proof"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "description": "The verify URL; the disclosure rides in the fragment (#p=...) so it never reaches a server."
+        },
+        "proof": {
+          "$ref": "#/$defs/LedgerConfirmation.Disclosure"
+        }
+      }
+    },
+    "ShareRequest": {
+      "type": "object",
+      "required": [
+        "disclose"
+      ],
+      "properties": {
+        "disclose": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Labels or group names to disclose."
+        },
+        "steam_proofs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Steam proofs (by sha256) to serve with the share."
+        }
+      }
+    },
+    "SharedAccountGroup": {
+      "type": "object",
+      "required": [
+        "accounts"
+      ],
+      "properties": {
+        "accounts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SteamId"
+          }
+        }
+      }
+    },
+    "SharedDeal": {
+      "type": "object",
+      "required": [
+        "look",
+        "seller",
+        "buyer",
+        "price"
+      ],
+      "properties": {
+        "look": {
+          "$ref": "#/$defs/Look"
+        },
+        "original_id": {
+          "$ref": "#/$defs/AssetId"
+        },
+        "asset_id": {
+          "$ref": "#/$defs/AssetId"
+        },
+        "seller": {
+          "$ref": "#/$defs/SteamId"
+        },
+        "buyer": {
+          "$ref": "#/$defs/SteamId"
+        },
+        "price": {
+          "$ref": "#/$defs/Amount"
+        }
+      }
+    },
+    "SharedObservation": {
+      "type": "object",
+      "required": [
+        "steamid",
+        "asset_id",
+        "seen_at"
+      ],
+      "properties": {
+        "steamid": {
+          "$ref": "#/$defs/SteamId"
+        },
+        "asset_id": {
+          "$ref": "#/$defs/AssetId"
+        },
+        "original_id": {
+          "$ref": "#/$defs/AssetId"
+        },
+        "seen_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "look": {
+          "$ref": "#/$defs/Look"
+        }
+      }
+    },
+    "SharedRow": {
+      "type": "object",
+      "required": [
+        "cursor",
+        "part",
+        "book",
+        "ref",
+        "withdrawn"
+      ],
+      "properties": {
+        "cursor": {
+          "$ref": "#/$defs/Cursor"
+        },
+        "part": {
+          "type": "string"
+        },
+        "book": {
+          "type": "string"
+        },
+        "ref": {
+          "type": "string",
+          "description": "The row's own id within the book's part (stable across re-exports)."
+        },
+        "withdrawn": {
+          "type": "boolean"
+        },
+        "at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "deal": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/SharedDeal"
+            }
+          ],
+          "description": "deals, cash_deals, market: a deal price per item, in keys and metal (never dollars, a payment method or a\nprocessor)."
+        },
+        "observation": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/SharedObservation"
+            }
+          ],
+          "description": "custody, packs: an observation that an account held an asset at a time."
+        },
+        "account_group": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/SharedAccountGroup"
+            }
+          ],
+          "description": "accounts: the book's accounts, one holder."
+        }
+      },
+      "description": "One shared row. `book` is a pseudonym stable per (book, partner) pair, never the book's id or owner. A row\nwhose part was turned off arrives again as a tombstone (`withdrawn: true`) and the partner MUST delete it."
+    },
+    "SharingSettings": {
+      "type": "object",
+      "required": [
+        "custody",
+        "deals",
+        "packs",
+        "cash_deals",
+        "market",
+        "accounts"
+      ],
+      "properties": {
+        "custody": {
+          "type": "boolean",
+          "description": "Item custody chains: which ids an item had and when it was in the book (feeds public item history)."
+        },
+        "deals": {
+          "type": "boolean",
+          "description": "Deal prices (keys and metal) of trades."
+        },
+        "packs": {
+          "type": "boolean",
+          "description": "Backpack snapshots (fewer crawls for everyone)."
+        },
+        "cash_deals": {
+          "type": "boolean",
+          "description": "Cash deals, as keys at the deal's rate (never dollars, a payment method or a processor)."
+        },
+        "market": {
+          "type": "boolean",
+          "description": "Community Market buys and sales."
+        },
+        "accounts": {
+          "type": "boolean",
+          "description": "Which accounts are the book's (one holder for the arm's-length test). Read live; nothing exported."
+        },
+        "uses": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/PartUse"
+            }
+          },
+          "description": "Per part that is on, the uses the owner allows (clp-06 §2.2): \"aggregate\" (k-anonymous displays) and\n\"pricing\" (row-level use by approved partners' models, never shown per row). NEW: the reference turns both on\nwith the part today."
+        },
+        "extensions": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "boolean"
+          },
+          "description": "Extension parts, by registered name."
+        }
+      },
+      "description": "Sharing parts (registry: clp-11 §4.18). Every part is off until the owner turns it on."
+    },
+    "SharingState": {
+      "type": "object",
+      "required": [
+        "settings"
+      ],
+      "properties": {
+        "settings": {
+          "$ref": "#/$defs/SharingSettings"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "rows": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "description": "Per part, how many rows the registry holds from this book now."
+        }
+      }
+    },
+    "SourceCoverage": {
+      "type": "object",
+      "required": [
+        "state"
+      ],
+      "properties": {
+        "from": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "through": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "last_ok_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "state": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "ok",
+                "behind",
+                "paused",
+                "failing",
+                "off"
+              ]
+            },
+            {
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    "SteamAccountInfo": {
+      "type": "object",
+      "required": [
+        "steamid",
+        "personaname"
+      ],
+      "properties": {
+        "steamid": {
+          "type": "string"
+        },
+        "personaname": {
+          "type": "string"
+        }
+      }
+    },
+    "SteamEquipped": {
+      "type": "object",
+      "required": [
+        "class",
+        "slot"
+      ],
+      "properties": {
+        "class": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "slot": {
+          "type": "integer",
+          "format": "int32"
+        }
+      }
+    },
+    "SteamId": {
+      "type": "string",
+      "pattern": "^[0-9]{17}$",
+      "description": "A 64-bit Steam ID as a decimal string (17 digits for an individual account). Always a string: JSON numbers lose\nprecision past 2^53."
+    },
+    "SteamItem": {
+      "type": "object",
+      "required": [
+        "id",
+        "original_id",
+        "defindex",
+        "level",
+        "quality",
+        "inventory",
+        "quantity"
+      ],
+      "properties": {
+        "id": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "original_id": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "defindex": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "level": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "quality": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "inventory": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "quantity": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "origin": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "flag_cannot_trade": {
+          "type": "boolean"
+        },
+        "flag_cannot_craft": {
+          "type": "boolean"
+        },
+        "custom_name": {
+          "type": "string"
+        },
+        "custom_desc": {
+          "type": "string"
+        },
+        "style": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "equipped": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SteamEquipped"
+          }
+        },
+        "attributes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SteamItemAttribute"
+          }
+        },
+        "contained_item": {
+          "type": "object",
+          "additionalProperties": {}
+        }
+      },
+      "additionalProperties": {},
+      "description": "One item as GetPlayerItems returns it. Ids are JSON numbers there (TF2 ids are below 2^53)."
+    },
+    "SteamItemAttribute": {
+      "type": "object",
+      "required": [
+        "defindex"
+      ],
+      "properties": {
+        "defindex": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "format": "int64"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "description": "Steam sends an integer or a string here, depending on the attribute."
+        },
+        "float_value": {
+          "type": "number",
+          "format": "double"
+        },
+        "account_info": {
+          "$ref": "#/$defs/SteamAccountInfo"
+        }
+      },
+      "additionalProperties": {}
+    },
+    "SteamPlayerItemsResponse": {
+      "type": "object",
+      "required": [
+        "result"
+      ],
+      "properties": {
+        "result": {
+          "$ref": "#/$defs/SteamPlayerItemsResult"
+        }
+      },
+      "description": "The GetPlayerItems response envelope, byte-compatible with Steam's."
+    },
+    "SteamPlayerItemsResult": {
+      "type": "object",
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Steam's status: 1 success, 8 invalid steamid, 15 private, 18 no such steamid; clp/1 adds 2 (not cached yet,\na read is queued) and keeps Steam's meaning for the rest (clp-02 §3.4)."
+        },
+        "statusDetail": {
+          "type": "string"
+        },
+        "num_backpack_slots": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SteamItem"
+          }
+        },
+        "clp": {
+          "$ref": "#/$defs/ClpResultMeta"
+        }
+      }
+    },
+    "Stint": {
+      "type": "object",
+      "required": [
+        "entered_at",
+        "basis_kind"
+      ],
+      "properties": {
+        "entered_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "entered_deal": {
+          "type": "string"
+        },
+        "basis": {
+          "$ref": "#/$defs/Amount"
+        },
+        "basis_kind": {
+          "type": "string",
+          "description": "\"fact\" (a confirmed price), \"allocated\" (a share of a deal's value), \"presumed\", \"unknown\"."
+        },
+        "exited_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "exit_deal": {
+          "type": "string"
+        },
+        "proceeds": {
+          "$ref": "#/$defs/Amount"
+        },
+        "proceeds_kind": {
+          "type": "string"
+        }
+      },
+      "description": "One time a unit came into the book and (maybe) left."
+    },
+    "TokenResponse": {
+      "type": "object",
+      "required": [
+        "access_token",
+        "token_type",
+        "expires_in",
+        "scope"
+      ],
+      "properties": {
+        "access_token": {
+          "type": "string"
+        },
+        "token_type": {
+          "type": "string",
+          "enum": [
+            "Bearer",
+            "DPoP"
+          ]
+        },
+        "expires_in": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "refresh_token": {
+          "type": "string"
+        },
+        "scope": {
+          "type": "string"
+        }
+      }
+    },
+    "Trade": {
+      "type": "object",
+      "required": [
+        "ref",
+        "account",
+        "time_init",
+        "status",
+        "assets_given",
+        "assets_received",
+        "source"
+      ],
+      "properties": {
+        "ref": {
+          "type": "string",
+          "description": "\"<account>/<tradeid>\", or a source's own id for a non-Steam trade."
+        },
+        "account": {
+          "$ref": "#/$defs/SteamId"
+        },
+        "tradeid": {
+          "type": "string"
+        },
+        "partner": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/SteamId"
+            }
+          ],
+          "description": "The counterparty. Private to the owner: never exported to a share without the counterparty's consent."
+        },
+        "time_init": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "status": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "time_escrow_end": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "assets_given": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TradeAsset"
+          }
+        },
+        "assets_received": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TradeAsset"
+          }
+        },
+        "source": {
+          "type": "string",
+          "description": "Where the record came from: steam_web_api (crawled), upload, mptf, mannco, ...; uploads are self-reported."
+        },
+        "notary_entry": {
+          "type": "string",
+          "description": "The notary entry for it, when one was issued (clp-05)."
+        },
+        "deal_id": {
+          "type": "string"
+        }
+      },
+      "description": "A trade as the book holds it."
+    },
+    "TradeAsset": {
+      "type": "object",
+      "required": [
+        "appid",
+        "contextid",
+        "assetid",
+        "classid",
+        "instanceid",
+        "amount"
+      ],
+      "properties": {
+        "appid": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "contextid": {
+          "type": "string"
+        },
+        "assetid": {
+          "$ref": "#/$defs/AssetId"
+        },
+        "new_assetid": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/AssetId"
+            }
+          ],
+          "description": "Its id on the other side after the trade."
+        },
+        "classid": {
+          "type": "string"
+        },
+        "instanceid": {
+          "type": "string"
+        },
+        "amount": {
+          "type": "string"
+        },
+        "look": {
+          "$ref": "#/$defs/Look"
+        }
+      },
+      "description": "One asset of a trade, as Steam's GetTradeHistory gives it."
+    },
+    "Unit": {
+      "type": "object",
+      "required": [
+        "unit_id",
+        "chain",
+        "stints"
+      ],
+      "properties": {
+        "unit_id": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/AssetId"
+            }
+          ],
+          "description": "The smallest asset id of the chain."
+        },
+        "original_id": {
+          "$ref": "#/$defs/AssetId"
+        },
+        "look": {
+          "$ref": "#/$defs/Look"
+        },
+        "chain": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AssetLink"
+          }
+        },
+        "stints": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Stint"
+          }
+        }
+      },
+      "description": "A unit: one item however often its asset id changed, with its chain and its stints in the book."
+    },
+    "Valuation": {
+      "type": "object",
+      "required": [
+        "id",
+        "as_of",
+        "rates",
+        "totals",
+        "items",
+        "providers"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "as_of": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "steamid": {
+          "$ref": "#/$defs/SteamId"
+        },
+        "inventory": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/Freshness"
+            }
+          ],
+          "description": "The inventory read the valuation used."
+        },
+        "rates": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/ExchangeRates"
+            }
+          ],
+          "description": "Keys per refined, US cents per key, at as_of: the conversion every Amount above used."
+        },
+        "totals": {
+          "$ref": "#/$defs/ValuationTotals"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ItemValuation"
+          }
+        },
+        "providers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ProviderUse"
+          },
+          "description": "The providers that answered, and their latency."
+        }
+      }
+    },
+    "ValuationItemInput": {
+      "type": "object",
+      "properties": {
+        "ref": {
+          "type": "string",
+          "description": "The caller's reference, echoed back."
+        },
+        "asset_id": {
+          "$ref": "#/$defs/AssetId"
+        },
+        "steamid": {
+          "$ref": "#/$defs/SteamId"
+        },
+        "item": {
+          "$ref": "#/$defs/SteamItem"
+        },
+        "look": {
+          "$ref": "#/$defs/Look"
+        },
+        "quantity": {
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      "description": "One item to value: an asset (looked up in the cache), a Steam item object, or a look."
+    },
+    "ValuationProvider": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "operator",
+        "endpoint",
+        "methodology_url",
+        "methods",
+        "supports_as_of",
+        "p95_ms",
+        "state"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "operator": {
+          "type": "string"
+        },
+        "endpoint": {
+          "type": "string",
+          "format": "uri",
+          "description": "Where the server sends ProviderValueRequest."
+        },
+        "methodology_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "public_key": {
+          "type": "string",
+          "description": "Ed25519 public key (base64) the provider signs its answers with (clp-04 §6.4)."
+        },
+        "methods": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The methods it may answer with."
+        },
+        "supports_as_of": {
+          "type": "boolean"
+        },
+        "p95_ms": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Its declared p95 latency for 100 items, ms."
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "active",
+            "probation",
+            "suspended"
+          ]
+        }
+      },
+      "description": "A registered valuation provider (registry: clp-11 §4.16)."
+    },
+    "ValuationRequest": {
+      "type": "object",
+      "properties": {
+        "steamid": {
+          "$ref": "#/$defs/SteamId"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ValuationItemInput"
+          },
+          "maxItems": 5000,
+          "description": "At most 5,000."
+        },
+        "providers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Provider ids, in order of preference; absent: the server's default. A provider that cannot answer an item\nin time leaves it to the next."
+        },
+        "as_of": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Value as of a past instant (the provider must support history; clp-04 §5.3). Absent: now."
+        },
+        "max_age": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Maximum inventory age the caller accepts, seconds (as max_age in clp-02)."
+        },
+        "components": {
+          "type": "boolean",
+          "description": "Include each item's components (the opinion's working). Default true."
+        },
+        "owner_context": {
+          "type": "boolean",
+          "description": "Attach the owner's cost basis (ledger:read and only for the caller's own accounts). Default false."
+        }
+      },
+      "description": "What to value: an account's inventory (from the cache) or a list of items. Exactly one of steamid and items."
+    },
+    "ValuationTotals": {
+      "type": "object",
+      "required": [
+        "items",
+        "priced",
+        "unpriced",
+        "untradable",
+        "opinion_keys",
+        "by_bucket"
+      ],
+      "properties": {
+        "items": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "priced": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "unpriced": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "untradable": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "opinion_keys": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/KeysDecimal"
+            }
+          ],
+          "description": "Sum of the opinions' values, keys. An opinion, summed."
+        },
+        "by_bucket": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/KeysDecimal"
+          },
+          "description": "Per bucket."
+        },
+        "facts_last_sale_keys": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/KeysDecimal"
+            }
+          ],
+          "description": "Sum of observed facts where one exists per item (the last settled sale), keys; items with none are left out\nand counted in facts_missing."
+        },
+        "facts_missing": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "basis_keys": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/KeysDecimal"
+            }
+          ],
+          "description": "Sum of the owner's basis (owner_context only)."
+        }
+      }
+    },
+    "ValueBucket": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "string",
+          "enum": [
+            "verified",
+            "estimated",
+            "rough"
+          ]
+        }
+      ],
+      "description": "How much the opinion stands on (registry: clp-11 §4.15)."
+    },
+    "ValueComponent": {
+      "type": "object",
+      "required": [
+        "label",
+        "keys",
+        "source"
+      ],
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "keys": {
+          "$ref": "#/$defs/KeysDecimal"
+        },
+        "source": {
+          "type": "string"
+        },
+        "detail": {
+          "type": "string"
+        }
+      },
+      "description": "One part of an opinion's working."
+    },
+    "ValueMethod": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "string",
+          "enum": [
+            "sales",
+            "catalog",
+            "pricecheck",
+            "market",
+            "spell_prior",
+            "baseline",
+            "unpriced",
+            "untradable"
+          ]
+        }
+      ],
+      "description": "How an opinion was reached (registry: clp-11 §4.14). Price assistant's methods are the first registered."
+    },
+    "VerifyRequest": {
+      "type": "object",
+      "required": [
+        "proof"
+      ],
+      "properties": {
+        "proof": {
+          "$ref": "#/$defs/LedgerConfirmation.Disclosure"
+        }
+      }
+    },
+    "VerifyResult": {
+      "type": "object",
+      "required": [
+        "ok",
+        "facts"
+      ],
+      "properties": {
+        "ok": {
+          "type": "boolean"
+        },
+        "reason": {
+          "type": "string",
+          "description": "Why not, in words, when not ok (registry of reasons: clp-11 §4.17)."
+        },
+        "facts": {
+          "type": "object",
+          "additionalProperties": {}
+        },
+        "key": {
+          "$ref": "#/$defs/LedgerConfirmation.Key"
+        }
+      }
+    },
+    "WebhookEvent": {
+      "type": "object",
+      "required": [
+        "type",
+        "id",
+        "timestamp"
+      ],
+      "properties": {
+        "type": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "changes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/InventoryChange"
+          },
+          "description": "For inventory events: the changes, in feed order (at most 100; more arrive as further events)."
+        },
+        "checkpoint": {
+          "type": "string",
+          "description": "For notary.head: the new signed checkpoint."
+        }
+      },
+      "description": "A webhook delivery's body. Headers: webhook-id, webhook-timestamp, webhook-signature (Standard Webhooks v1)."
+    },
+    "WebhookSubscription": {
+      "type": "object",
+      "required": [
+        "id",
+        "url",
+        "events",
+        "created_at",
+        "state"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "steamids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SteamId"
+          }
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "active",
+            "disabled"
+          ],
+          "description": "\"active\", or \"disabled\" after deliveries failed for 72 hours."
+        },
+        "delivered_through": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/Cursor"
+            }
+          ],
+          "description": "The feed cursor of the last change delivered."
+        }
+      }
+    },
+    "WebhookSubscriptionRequest": {
+      "type": "object",
+      "required": [
+        "url",
+        "events"
+      ],
+      "properties": {
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "description": "HTTPS only."
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Event types (registry: clp-11 §4.6), e.g. \"inventory.changed\", \"inventory.private\", \"notary.head\"."
+        },
+        "steamids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SteamId"
+          },
+          "description": "Restrict inventory events to these accounts (public ones, or ones the token may read)."
+        }
+      }
+    },
+    "Witness": {
+      "type": "object",
+      "required": [
+        "name",
+        "verifier_key",
+        "operator",
+        "since"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "verifier_key": {
+          "type": "string",
+          "description": "C2SP signed-note verifier key (type 0x04, cosignature/v1)."
+        },
+        "operator": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "since": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "until": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "description": "A witness this ledger's checkpoints are cosigned by (clp-05 §7)."
+    }
+  }
+}

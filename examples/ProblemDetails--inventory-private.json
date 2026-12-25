@@ -1,0 +1,8 @@
+{
+  "type": "https://ledger.example/problems/inventory-private",
+  "title": "The inventory is private",
+  "status": 403,
+  "detail": "Steam answered status 15 on the last read.",
+  "code": "inventory-private",
+  "steam_status": 15
+}

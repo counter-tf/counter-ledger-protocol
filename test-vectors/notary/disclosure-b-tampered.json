@@ -1,0 +1,76 @@
+{
+  "statement": {
+    "v": 1,
+    "kind": "entry",
+    "id": "01JTESTVECTOR0000000000001",
+    "rev": 2,
+    "key": "test-2026a",
+    "tier": "double_ledgered",
+    "source": "IEconService/GetTradeHistory",
+    "fetched_at": 1700090000,
+    "issued_at": 1700172800,
+    "backfilled": false,
+    "n": 16,
+    "root": "90394d827d365ad2ccfc0ab6d842a6365350ec8453d56e8f3190907459d84c3d",
+    "first_issued_at": 1700090100,
+    "control": "steam_openid"
+  },
+  "sig": "8cd86db8b755818a9589da2f0ca4443e679e348aa10e01e652dad3c1222130ec546e81b584faf8db032b760411a1d106f83b20fe379423faf7db1046dd92f206",
+  "disclosed": [
+    {
+      "label": "trade.time",
+      "value": 1700086400,
+      "salt": "146567333ca371cc7267e503c57420e05621a2cf55d241996544b26ad69f9b63",
+      "index": 0,
+      "path": [
+        "0180c0b8f7d5bb5d385552ad0dc873d1811befcd81e38109ee82a0db5a9c71bb",
+        "7807d380d4637617aa9b2732f592dc6202b9f69acc27b76a082ae68e964c7974",
+        "6e3bd292a7a7773d6ad372b37627d20fd429bc47e019a03a8790267ade8c6bcd",
+        "bc18db6a8a01665a3215a5006256693bb029a6304454ba5a5649aaecdd72c4aa"
+      ]
+    },
+    {
+      "label": "look.2",
+      "value": {
+        "defindex": "200",
+        "quality": "11",
+        "spells": [
+          "Exorcism"
+        ],
+        "killstreak": "0",
+        "name": "Strange Scattergun (Exorcism)"
+      },
+      "salt": "b0f7a8e2348b4b31ee6875dc3777b2c0481dad98c5bd0f4f63d0ab53eea89adb",
+      "index": 11,
+      "path": [
+        "c9abf074e64488a3b920818fa006f995aa84f213bec66e05015f2a5743017a66",
+        "dd8dd9a514ce8eed0126d3317e5eb7429f8416c66f70e7459aa70bdce26f079c",
+        "062a5f469892e095862651af1351714d5c13d8d8666dfb51f70bcd855284ba83",
+        "148510fb80b0ed747625e6cdeec9bc391e6cb58c38f1407627112ac3cf820c9a"
+      ]
+    },
+    {
+      "label": "deal.summary",
+      "value": {
+        "given": {
+          "keys": "20",
+          "metal_scrap": "0",
+          "items": "0"
+        },
+        "received": {
+          "keys": "0",
+          "metal_scrap": "0",
+          "items": "1"
+        }
+      },
+      "salt": "5057f67f1615528707865660e60ed690ddf5e7c8b84bab31b2d6eb81c37eb895",
+      "index": 4,
+      "path": [
+        "f866b678070cbe41623be66dfd3d8eeceac5e3a75d4a4e421d32844db54010ca",
+        "c50c2b05b391e4330c6c5098f14f14033cd87cdb1d975c5dbefac1b7c258fad1",
+        "4b73777616dbba1a9b5fa445d93898288644e4ae3096044a21d3f222d92773b8",
+        "bc18db6a8a01665a3215a5006256693bb029a6304454ba5a5649aaecdd72c4aa"
+      ]
+    }
+  ]
+}

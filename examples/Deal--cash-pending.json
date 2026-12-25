@@ -1,0 +1,21 @@
+{
+  "deal_id": "deal_000125",
+  "kind": "cash_out",
+  "at": "2024-02-01T15:00:00Z",
+  "trades": [
+    "76561190000000002/4000000000000000005"
+  ],
+  "given": {
+    "keys": "100"
+  },
+  "received": {
+    "usd_cents": 18700
+  },
+  "value_keys": "100",
+  "price_state": "pending",
+  "terms": {
+    "terms_form": "key_usd",
+    "key_usd": "1.87"
+  },
+  "classified_by": "owner"
+}

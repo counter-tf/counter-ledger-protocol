@@ -1,0 +1,85 @@
+{
+  "request_id": "pvr_000001",
+  "as_of": "2026-11-02T09:14:06Z",
+  "deadline": "2026-11-02T09:14:06.800Z",
+  "items": [
+    {
+      "ref": "r1",
+      "look": {
+        "defindex": 200,
+        "quality": 11,
+        "spells": [
+          "Exorcism"
+        ],
+        "sku": "200;11",
+        "name": "Strange Scattergun"
+      },
+      "quantity": 1,
+      "facts": {
+        "look": {
+          "defindex": 200,
+          "quality": 11,
+          "spells": [
+            "Exorcism"
+          ],
+          "sku": "200;11",
+          "name": "Strange Scattergun"
+        },
+        "tradable": true,
+        "sales": [
+          {
+            "at": "2026-05-02T00:00:00Z",
+            "price": {
+              "keys": "2",
+              "metal_scrap": 9
+            },
+            "verdict": "sale",
+            "source": "backpack.tf listing filled"
+          },
+          {
+            "at": "2026-06-20T00:00:00Z",
+            "price": {
+              "keys": "2",
+              "metal_scrap": 27
+            },
+            "verdict": "sale",
+            "source": "shared ledger deal"
+          }
+        ],
+        "listings": {
+          "asks": 3,
+          "lowest_ask": {
+            "keys": "2",
+            "metal_scrap": 45
+          },
+          "bids": 1,
+          "highest_bid": {
+            "keys": "1",
+            "metal_scrap": 270
+          },
+          "read_at": "2026-11-02T08:00:00Z"
+        },
+        "copies_known": 214,
+        "moved_90d": 6,
+        "sources": [
+          {
+            "source": "backpack.tf",
+            "read_at": "2026-11-02T08:00:00Z"
+          },
+          {
+            "source": "registry",
+            "read_at": "2026-11-02T03:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "ref": "r2",
+      "look": {
+        "defindex": 5002,
+        "quality": 6
+      },
+      "quantity": 1
+    }
+  ]
+}

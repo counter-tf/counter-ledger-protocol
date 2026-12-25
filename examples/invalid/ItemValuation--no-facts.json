@@ -1,0 +1,23 @@
+{
+  "quantity": 1,
+  "opinion": {
+    "provider": "price-assistant",
+    "provider_version": "2026.11.02",
+    "value": "2.3",
+    "low": "2.05",
+    "high": "2.6",
+    "method": "sales",
+    "bucket": "verified",
+    "confidence": "high",
+    "components": [
+      {
+        "label": "settled sales median",
+        "keys": "2.3",
+        "source": "sales",
+        "detail": "2 sellers, 2 buyers, 180 days"
+      }
+    ],
+    "computed_at": "2026-11-02T09:14:07Z",
+    "explain_url": "https://pricer.example/looks/strange-scattergun-exorcism"
+  }
+}

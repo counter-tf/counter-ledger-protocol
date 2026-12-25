@@ -1,0 +1,75 @@
+{
+  "about": "Checkpoints one client sees from one ledger host, in order, and what rememberCheckpoint answers each. log_key is '<key_id>:<base64 public>' (absent: the client did not check it).",
+  "cases": [
+    {
+      "name": "one log that grew",
+      "expect": [
+        "first",
+        "consistent",
+        "same"
+      ],
+      "steps": [
+        {
+          "origin": "ledger.example/clp/log",
+          "size": 3,
+          "root": "e5cf7fffebcd6e75865c76e856046ada5cbe607c58b3c098cfdcb9747e85d389",
+          "log_key": "test-log-2026a:Kay64UG8yvCyLhqU000LxzYeUm0L/hLIl5S8kyKWbdc="
+        },
+        {
+          "origin": "ledger.example/clp/log",
+          "size": 6,
+          "root": "b8cde0f3e3b84100d3c85e09c517fc42cfaa88915f454d8a7522a11732fe40d8",
+          "log_key": "test-log-2026a:Kay64UG8yvCyLhqU000LxzYeUm0L/hLIl5S8kyKWbdc="
+        },
+        {
+          "origin": "ledger.example/clp/log",
+          "size": 6,
+          "root": "b8cde0f3e3b84100d3c85e09c517fc42cfaa88915f454d8a7522a11732fe40d8",
+          "log_key": "test-log-2026a:Kay64UG8yvCyLhqU000LxzYeUm0L/hLIl5S8kyKWbdc="
+        }
+      ]
+    },
+    {
+      "name": "a renamed log origin hides no split view",
+      "expect": [
+        "first",
+        "split view"
+      ],
+      "steps": [
+        {
+          "origin": "ledger.example/clp/log",
+          "size": 6,
+          "root": "b8cde0f3e3b84100d3c85e09c517fc42cfaa88915f454d8a7522a11732fe40d8",
+          "log_key": "test-log-2026a:Kay64UG8yvCyLhqU000LxzYeUm0L/hLIl5S8kyKWbdc="
+        },
+        {
+          "origin": "ledger.example/clp/log-2",
+          "size": 6,
+          "root": "d391b765eb76249d29ed66a5fb081499fb600d813e35f3115eaffffb07c68c8e",
+          "log_key": "test-log-2026a-b:zRSzf5VulTGU/3+3Oz2B3MVh1hp1OAlLfD4aZD7l86o="
+        }
+      ]
+    },
+    {
+      "name": "a log key not proven from the pinned log",
+      "expect": [
+        "first",
+        "split view"
+      ],
+      "steps": [
+        {
+          "origin": "ledger.example/clp/log",
+          "size": 6,
+          "root": "b8cde0f3e3b84100d3c85e09c517fc42cfaa88915f454d8a7522a11732fe40d8",
+          "log_key": "test-log-2026a:Kay64UG8yvCyLhqU000LxzYeUm0L/hLIl5S8kyKWbdc="
+        },
+        {
+          "origin": "ledger.example/clp/log",
+          "size": 6,
+          "root": "b8cde0f3e3b84100d3c85e09c517fc42cfaa88915f454d8a7522a11732fe40d8",
+          "log_key": "test-log-2026a-b:zRSzf5VulTGU/3+3Oz2B3MVh1hp1OAlLfD4aZD7l86o="
+        }
+      ]
+    }
+  ]
+}

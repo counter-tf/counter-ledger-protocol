@@ -1,0 +1,20 @@
+{
+  "id": "price-assistant",
+  "name": "TF2 Price Assistant",
+  "operator": "the reference operator",
+  "endpoint": "https://pricer.example/clp/1/provider",
+  "methodology_url": "https://pricer.example/methodology",
+  "methods": [
+    "sales",
+    "catalog",
+    "pricecheck",
+    "market",
+    "spell_prior",
+    "baseline",
+    "unpriced",
+    "untradable"
+  ],
+  "supports_as_of": true,
+  "p95_ms": 250,
+  "state": "active"
+}

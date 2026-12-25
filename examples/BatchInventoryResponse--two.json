@@ -1,0 +1,20 @@
+{
+  "results": [
+    {
+      "steamid": "76561190000000002",
+      "status": 304,
+      "etag": "\"inv-76561190000000002-41\""
+    },
+    {
+      "steamid": "76561190000000003",
+      "status": 403,
+      "problem": {
+        "type": "https://ledger.example/problems/inventory-private",
+        "title": "The inventory is private",
+        "status": 403,
+        "code": "inventory-private",
+        "steam_status": 15
+      }
+    }
+  ]
+}

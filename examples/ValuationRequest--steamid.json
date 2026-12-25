@@ -1,0 +1,9 @@
+{
+  "steamid": "76561190000000002",
+  "providers": [
+    "price-assistant"
+  ],
+  "max_age": 3600,
+  "components": true,
+  "owner_context": true
+}

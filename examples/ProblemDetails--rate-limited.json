@@ -1,0 +1,7 @@
+{
+  "type": "https://ledger.example/problems/rate-limited",
+  "title": "Too many requests",
+  "status": 429,
+  "code": "rate-limited",
+  "retry_after": 30
+}

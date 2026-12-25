@@ -1,0 +1,13 @@
+{
+  "type": "https://ledger.example/problems/scope-refused",
+  "title": "That scope cannot be granted",
+  "status": 422,
+  "code": "scope-refused",
+  "detail": "Accepting an offer is never a scope.",
+  "errors": [
+    {
+      "pointer": "/scopes/0",
+      "detail": "accept is refused"
+    }
+  ]
+}

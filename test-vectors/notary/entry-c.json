@@ -1,0 +1,250 @@
+{
+  "trade": {
+    "tradeid": "4000000000000000003",
+    "steamid_other": "76561190000000004",
+    "time_init": 1700200000,
+    "status": 3,
+    "assets_given": [
+      {
+        "appid": 440,
+        "assetid": "15000000001",
+        "new_assetid": "16000000001",
+        "classid": "901",
+        "instanceid": "902",
+        "amount": "1"
+      }
+    ],
+    "assets_received": [
+      {
+        "appid": 440,
+        "assetid": "17000000000",
+        "new_assetid": "18000000000",
+        "classid": "101785959",
+        "instanceid": "11040578",
+        "amount": "1"
+      },
+      {
+        "appid": 440,
+        "assetid": "17000000001",
+        "new_assetid": "18000000001",
+        "classid": "101785959",
+        "instanceid": "11040578",
+        "amount": "1"
+      },
+      {
+        "appid": 440,
+        "assetid": "17000000002",
+        "new_assetid": "18000000002",
+        "classid": "101785959",
+        "instanceid": "11040578",
+        "amount": "1"
+      },
+      {
+        "appid": 440,
+        "assetid": "17100000000",
+        "new_assetid": "18100000000",
+        "classid": "2674",
+        "instanceid": "11040547",
+        "amount": "1"
+      }
+    ]
+  },
+  "account": "76561190000000002",
+  "secret": "4444444444444444444444444444444444444444444444444444444444444444",
+  "facts": {
+    "trade.id": "4000000000000000003",
+    "trade.time": 1700200000,
+    "trade.status": 3,
+    "party.lo": "76561190000000002",
+    "party.hi": "76561190000000004",
+    "asset.0": {
+      "dir": "lo>hi",
+      "appid": "440",
+      "assetid": "15000000001",
+      "new_assetid": "16000000001",
+      "classid": "901",
+      "instanceid": "902",
+      "amount": "1"
+    },
+    "asset.currency": [
+      {
+        "dir": "hi>lo",
+        "appid": "440",
+        "assetid": "17000000000",
+        "new_assetid": "18000000000",
+        "classid": "101785959",
+        "instanceid": "11040578",
+        "amount": "1"
+      },
+      {
+        "dir": "hi>lo",
+        "appid": "440",
+        "assetid": "17000000001",
+        "new_assetid": "18000000001",
+        "classid": "101785959",
+        "instanceid": "11040578",
+        "amount": "1"
+      },
+      {
+        "dir": "hi>lo",
+        "appid": "440",
+        "assetid": "17000000002",
+        "new_assetid": "18000000002",
+        "classid": "101785959",
+        "instanceid": "11040578",
+        "amount": "1"
+      },
+      {
+        "dir": "hi>lo",
+        "appid": "440",
+        "assetid": "17100000000",
+        "new_assetid": "18100000000",
+        "classid": "2674",
+        "instanceid": "11040547",
+        "amount": "1"
+      }
+    ],
+    "look.0": {
+      "name": "Team Captain",
+      "quality": 5,
+      "effect": "Burning Flames"
+    },
+    "deal.summary": {
+      "gave": {
+        "keys": 0,
+        "metal_scrap": 0,
+        "items": 1
+      },
+      "got": {
+        "keys": 3,
+        "metal_scrap": 9,
+        "items": 0
+      }
+    },
+    "pad.0": "34b74a776b05c276d89b3a9d4746cbac",
+    "pad.1": "341cd9fcb208205a0d1a6ba3387e1806",
+    "pad.2": "5e8b7d6311e388b631215a9f8b6b4462",
+    "pad.3": "86e90186e93968110746b0884dca76c0",
+    "pad.4": "b1eb76b4031876bc2eef6ffda2142d25",
+    "pad.5": "fc54c9b21fa2f51c9b1f3a055408b3cb",
+    "pad.6": "c8e08650f7ecd6e1b27ee9ee83f98872"
+  },
+  "leaves": [
+    {
+      "label": "party.lo",
+      "salt": "032cc3846752683d331e5a04ce95a700b53b40eb373065a29509735a74e67dab",
+      "canonical_pair": "[\"party.lo\",\"76561190000000002\"]",
+      "leaf": "4197c6a82047bbfdacf061a34772813826ac7beac6f1404aff77660d9e46b66a"
+    },
+    {
+      "label": "trade.status",
+      "salt": "03710fccbef1ea316a5b32e1a473b36eb32f441bc4f5042ae91717347c36a01e",
+      "canonical_pair": "[\"trade.status\",3]",
+      "leaf": "c0a1d23e2de223f2b1bc73018368db3cf7aa1b3c6533e35c66b63c4a93c135df"
+    },
+    {
+      "label": "look.0",
+      "salt": "0af98021e61982e1026641cb90992a1c352a23dd32828ac727b3df3963588d3b",
+      "canonical_pair": "[\"look.0\",{\"effect\":\"Burning Flames\",\"name\":\"Team Captain\",\"quality\":5}]",
+      "leaf": "2696e17d45bdf24c33dbb88ce9988f36ae3eb7b4f5940636ebc0858d90c7774d"
+    },
+    {
+      "label": "asset.currency",
+      "salt": "1183df85e5f397ae594137cbd4ba7ae700728f439efcd683a070c232195f5e50",
+      "canonical_pair": "[\"asset.currency\",[{\"amount\":\"1\",\"appid\":\"440\",\"assetid\":\"17000000000\",\"classid\":\"101785959\",\"dir\":\"hi>lo\",\"instanceid\":\"11040578\",\"new_assetid\":\"18000000000\"},{\"amount\":\"1\",\"appid\":\"440\",\"assetid\":\"17000000001\",\"classid\":\"101785959\",\"dir\":\"hi>lo\",\"instanceid\":\"11040578\",\"new_assetid\":\"18000000001\"},{\"amount\":\"1\",\"appid\":\"440\",\"assetid\":\"17000000002\",\"classid\":\"101785959\",\"dir\":\"hi>lo\",\"instanceid\":\"11040578\",\"new_assetid\":\"18000000002\"},{\"amount\":\"1\",\"appid\":\"440\",\"assetid\":\"17100000000\",\"classid\":\"2674\",\"dir\":\"hi>lo\",\"instanceid\":\"11040547\",\"new_assetid\":\"18100000000\"}]]",
+      "leaf": "073011e3a7943ed27779a4c376f1399417581a6affae151dba8d0c70d8a14b2a"
+    },
+    {
+      "label": "party.hi",
+      "salt": "28a90f6ddc1e8fc0067a5b2caa39914b7613b94d2a824972402dccc4a1f52a8a",
+      "canonical_pair": "[\"party.hi\",\"76561190000000004\"]",
+      "leaf": "813501b1e37aa619007c541eef9425267bb070eacba09ff08b0c7546bd63bec4"
+    },
+    {
+      "label": "deal.summary",
+      "salt": "6498679f97a18562e4ee7fdd715aac1a50bc211aa730954f245e27d53ec37b53",
+      "canonical_pair": "[\"deal.summary\",{\"gave\":{\"items\":1,\"keys\":0,\"metal_scrap\":0},\"got\":{\"items\":0,\"keys\":3,\"metal_scrap\":9}}]",
+      "leaf": "ef6eaa807add3069ac90f4118a77cf6d37942ebf02a0f4d26baa6784d8ad17f3"
+    },
+    {
+      "label": "trade.id",
+      "salt": "6843f0b581016ddf2dbcc570948f0ca99d7e1fa0be4c39dbbe6a3d0565b68114",
+      "canonical_pair": "[\"trade.id\",\"4000000000000000003\"]",
+      "leaf": "1d13eafde9c57efc13872160cafc9bbe58cc072ff12de6072f858955f61a5d2d"
+    },
+    {
+      "label": "pad.3",
+      "salt": "6f275bbaf4589565cf52e085fe1f4d37d731d9f162bb2a3736fd163ff8215f1d",
+      "canonical_pair": "[\"pad.3\",\"86e90186e93968110746b0884dca76c0\"]",
+      "leaf": "35f499abd4b9dd9d745746277fc5197171c8cc2bec079dbab3f4726401b45ecb"
+    },
+    {
+      "label": "pad.4",
+      "salt": "7dd67016ff1f8d9c9a5484ff51384d0eafa8b05c6fe069a136e9f23576c70a0e",
+      "canonical_pair": "[\"pad.4\",\"b1eb76b4031876bc2eef6ffda2142d25\"]",
+      "leaf": "54ac52616b311225128f39727e1f6431af8409bd829b5208089dada1c53456b1"
+    },
+    {
+      "label": "trade.time",
+      "salt": "84f0325de4129f8899041d3417e4a6261f88376e898cd7f43cbcd3d5aabbe068",
+      "canonical_pair": "[\"trade.time\",1700200000]",
+      "leaf": "66f196f0e7edd4ed141c324d435eef025a02c6defca6a5aa438b30333b4a29d4"
+    },
+    {
+      "label": "pad.5",
+      "salt": "94c81d553aa2d6dd3c37c15b4f8e9bb3b7cd274bedf88db2395b13f50351ada6",
+      "canonical_pair": "[\"pad.5\",\"fc54c9b21fa2f51c9b1f3a055408b3cb\"]",
+      "leaf": "50d4d6fe2fd8d37013461eb6d81ac8cdf1365b7d255fe70dc366a0ce7194d528"
+    },
+    {
+      "label": "pad.0",
+      "salt": "9d7e0e753f530ab9f6b5cdaf63d3e8264af451abdc64c1585ce6732d64b3f32c",
+      "canonical_pair": "[\"pad.0\",\"34b74a776b05c276d89b3a9d4746cbac\"]",
+      "leaf": "953c29e3fed36ed46caed355689ff04b44fa673891ede7db9eaaa711e172aefa"
+    },
+    {
+      "label": "pad.6",
+      "salt": "a74d567461c93f2456347f2d36f2db624d8f2aac28234a2f17fc55931952e52a",
+      "canonical_pair": "[\"pad.6\",\"c8e08650f7ecd6e1b27ee9ee83f98872\"]",
+      "leaf": "38b96e9a6aeabc06be41fbc508ead3bd43c598c3456340d62aff25412677b3f9"
+    },
+    {
+      "label": "asset.0",
+      "salt": "c26eeefcfffc607ac01a1d241f4a5324ee9b234e1532a59e4fb3d44017a458ab",
+      "canonical_pair": "[\"asset.0\",{\"amount\":\"1\",\"appid\":\"440\",\"assetid\":\"15000000001\",\"classid\":\"901\",\"dir\":\"lo>hi\",\"instanceid\":\"902\",\"new_assetid\":\"16000000001\"}]",
+      "leaf": "76bcf8c502158cafa3c6dc158c60ec367e0f1b652a13967edee4ec5870db0dc8"
+    },
+    {
+      "label": "pad.2",
+      "salt": "c463a4abba5c4e43dc521f44b795f1ef1314f2ea2c7e3833e10d871b6f3fea6d",
+      "canonical_pair": "[\"pad.2\",\"5e8b7d6311e388b631215a9f8b6b4462\"]",
+      "leaf": "310d00fe8938238fde466f2a7df242cea3537d75d50ed37584e0b3d6434dbc80"
+    },
+    {
+      "label": "pad.1",
+      "salt": "c535da4659266b3458efef0a8b1d133668c561b22a4096c7d1d5daeb8d0da494",
+      "canonical_pair": "[\"pad.1\",\"341cd9fcb208205a0d1a6ba3387e1806\"]",
+      "leaf": "0258594f95bb69eea3b02d0e8b871848109da7a90e88a2609378b468a0e7311e"
+    }
+  ],
+  "statement": {
+    "v": 1,
+    "kind": "entry",
+    "id": "01JTESTVECTOR0000000000002",
+    "rev": 1,
+    "key": "test-2026a",
+    "tier": "ledger_assured",
+    "source": "IEconService/GetTradeHistory",
+    "fetched_at": 1700200100,
+    "issued_at": 1700200200,
+    "backfilled": false,
+    "n": 16,
+    "root": "a8d9365e3262cc73d8dfc44f12329368888087031b0e7935718751c34fa9a9ea",
+    "layout": 2,
+    "control": "steam_session"
+  },
+  "statement_canonical": "{\"backfilled\":false,\"control\":\"steam_session\",\"fetched_at\":1700200100,\"id\":\"01JTESTVECTOR0000000000002\",\"issued_at\":1700200200,\"key\":\"test-2026a\",\"kind\":\"entry\",\"layout\":2,\"n\":16,\"rev\":1,\"root\":\"a8d9365e3262cc73d8dfc44f12329368888087031b0e7935718751c34fa9a9ea\",\"source\":\"IEconService/GetTradeHistory\",\"tier\":\"ledger_assured\",\"v\":1}",
+  "sig": "476732c809327f696f2f1decc8c799b497222f53277c97f602abacb1f1010711ba9623ae04a4488e8011dc126c99fe85aec85c32898d1e8220f9de17c4343507",
+  "log_leaf": "26a7ec2225887d6abff6ba28d2d413b159ee78647efa7617d208b0940da012b7",
+  "n_with_1000_keys": 16
+}

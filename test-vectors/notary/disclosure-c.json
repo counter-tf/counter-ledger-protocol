@@ -1,0 +1,49 @@
+{
+  "statement": {
+    "v": 1,
+    "kind": "entry",
+    "id": "01JTESTVECTOR0000000000002",
+    "rev": 1,
+    "key": "test-2026a",
+    "tier": "ledger_assured",
+    "source": "IEconService/GetTradeHistory",
+    "fetched_at": 1700200100,
+    "issued_at": 1700200200,
+    "backfilled": false,
+    "n": 16,
+    "root": "a8d9365e3262cc73d8dfc44f12329368888087031b0e7935718751c34fa9a9ea",
+    "layout": 2,
+    "control": "steam_session"
+  },
+  "sig": "476732c809327f696f2f1decc8c799b497222f53277c97f602abacb1f1010711ba9623ae04a4488e8011dc126c99fe85aec85c32898d1e8220f9de17c4343507",
+  "disclosed": [
+    {
+      "label": "look.0",
+      "value": {
+        "name": "Team Captain",
+        "quality": 5,
+        "effect": "Burning Flames"
+      },
+      "salt": "0af98021e61982e1026641cb90992a1c352a23dd32828ac727b3df3963588d3b",
+      "index": 2,
+      "path": [
+        "073011e3a7943ed27779a4c376f1399417581a6affae151dba8d0c70d8a14b2a",
+        "701b7107691c2f842ace4a9b7241b9aa43c97844584cf70c8d759e4b4b05dbdd",
+        "40f47415b530c986e65e59e0ca0333e4c6f19ce7c8a9a5c5783afea8cd581f93",
+        "3f464202b79cfb416c7ba6144d9e8d60ffff4cd8af5c17d127071cd3bbec8711"
+      ]
+    },
+    {
+      "label": "trade.time",
+      "value": 1700200000,
+      "salt": "84f0325de4129f8899041d3417e4a6261f88376e898cd7f43cbcd3d5aabbe068",
+      "index": 9,
+      "path": [
+        "54ac52616b311225128f39727e1f6431af8409bd829b5208089dada1c53456b1",
+        "7aad8f35adb6bd1e01e312f8302c9df0aa82dc8fc4f182a622d996b33ad9aaac",
+        "d2f1cc5e8720d823c6e411ab13ced42e07ce76889be63cb1f0353764c7939d37",
+        "e5e272fd1cc459a125c2d46751f5fb8bddb12d16514258a3ce9f716b29e3e35e"
+      ]
+    }
+  ]
+}

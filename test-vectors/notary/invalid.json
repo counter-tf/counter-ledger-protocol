@@ -1,0 +1,460 @@
+{
+  "about": "Disclosures a clp-05 §6 verifier MUST refuse, with the reason of the first failing step. Keys: keys.json.",
+  "cases": [
+    {
+      "name": "step 1: an unknown kind",
+      "disclosure": {
+        "statement": {
+          "v": 1,
+          "kind": "holding",
+          "id": "01JTESTVECTOR0000000000000",
+          "rev": 1,
+          "key": "test-2026a",
+          "tier": "ledger_assured",
+          "source": "IEconService/GetTradeHistory",
+          "fetched_at": 1700000100,
+          "issued_at": 1700000200,
+          "backfilled": false,
+          "n": 8,
+          "root": "307639b4caf0b837e7ada2be26c765872c90aeabbcffb9c5fc132335f6326fd2"
+        },
+        "sig": "d3ccd8ef275f22a2b36cc23eb411d3b02c614b26c77ab17ea925d96d4fb064a466133a95b7988c18538a88fe7c10473ae18bd7ff0ac7a7f630d82c225475d901",
+        "disclosed": [
+          {
+            "label": "trade.time",
+            "value": 1700000000,
+            "salt": "95091f4f36aedc9a9acb4950609a8342b048a5b736d0416e0e9791f768b7bd9b",
+            "index": 3,
+            "path": [
+              "df1643344afe134e05d6526b4d3a1dfea4c42cfd56f67fc1c2463496a6bc31bb",
+              "7fecd1a7e9c65f937227b0e02fa3f83dde1b8d80f7291e78703f28b9ed8320df",
+              "1e97bb6cf9b4f66d04295f5a38b55c2834a19f0e0e4612ad89e6c17694b8e762"
+            ]
+          }
+        ]
+      },
+      "reason": "unknown version"
+    },
+    {
+      "name": "step 1: an unknown layout",
+      "disclosure": {
+        "statement": {
+          "v": 1,
+          "kind": "entry",
+          "id": "01JTESTVECTOR0000000000000",
+          "rev": 1,
+          "key": "test-2026a",
+          "tier": "ledger_assured",
+          "source": "IEconService/GetTradeHistory",
+          "fetched_at": 1700000100,
+          "issued_at": 1700000200,
+          "backfilled": false,
+          "n": 8,
+          "root": "307639b4caf0b837e7ada2be26c765872c90aeabbcffb9c5fc132335f6326fd2",
+          "layout": 3
+        },
+        "sig": "2bbd2f6d70d619b334087ac4e1e6259ba6e8a059c6cfe30a493848bdeab2db7d8fc35f8a1a5b113c2f8b5180f52c083e705f17fd429cc523137ee11a472c4c08",
+        "disclosed": [
+          {
+            "label": "trade.time",
+            "value": 1700000000,
+            "salt": "95091f4f36aedc9a9acb4950609a8342b048a5b736d0416e0e9791f768b7bd9b",
+            "index": 3,
+            "path": [
+              "df1643344afe134e05d6526b4d3a1dfea4c42cfd56f67fc1c2463496a6bc31bb",
+              "7fecd1a7e9c65f937227b0e02fa3f83dde1b8d80f7291e78703f28b9ed8320df",
+              "1e97bb6cf9b4f66d04295f5a38b55c2834a19f0e0e4612ad89e6c17694b8e762"
+            ]
+          }
+        ]
+      },
+      "reason": "unknown version"
+    },
+    {
+      "name": "step 2: a key the set does not hold",
+      "disclosure": {
+        "statement": {
+          "v": 1,
+          "kind": "entry",
+          "id": "01JTESTVECTOR0000000000000",
+          "rev": 1,
+          "key": "nobody",
+          "tier": "ledger_assured",
+          "source": "IEconService/GetTradeHistory",
+          "fetched_at": 1700000100,
+          "issued_at": 1700000200,
+          "backfilled": false,
+          "n": 8,
+          "root": "307639b4caf0b837e7ada2be26c765872c90aeabbcffb9c5fc132335f6326fd2"
+        },
+        "sig": "a2f65ab4e816d5a369a2c50ebbc92551e6d3adfa4031095575568e7a629f244eb36dfefc8ada45d1979de36b9f3cf27a117cc6f298b0a8466acc1abfd3d4a401",
+        "disclosed": [
+          {
+            "label": "trade.time",
+            "value": 1700000000,
+            "salt": "95091f4f36aedc9a9acb4950609a8342b048a5b736d0416e0e9791f768b7bd9b",
+            "index": 3,
+            "path": [
+              "df1643344afe134e05d6526b4d3a1dfea4c42cfd56f67fc1c2463496a6bc31bb",
+              "7fecd1a7e9c65f937227b0e02fa3f83dde1b8d80f7291e78703f28b9ed8320df",
+              "1e97bb6cf9b4f66d04295f5a38b55c2834a19f0e0e4612ad89e6c17694b8e762"
+            ]
+          }
+        ]
+      },
+      "reason": "unknown or retired signing key"
+    },
+    {
+      "name": "step 3: issued before the key's not_before",
+      "disclosure": {
+        "statement": {
+          "v": 1,
+          "kind": "entry",
+          "id": "01JTESTVECTOR0000000000000",
+          "rev": 1,
+          "key": "test-2026a",
+          "tier": "ledger_assured",
+          "source": "IEconService/GetTradeHistory",
+          "fetched_at": 1600000000,
+          "issued_at": 1600000000,
+          "backfilled": false,
+          "n": 8,
+          "root": "307639b4caf0b837e7ada2be26c765872c90aeabbcffb9c5fc132335f6326fd2"
+        },
+        "sig": "eca6f2339f930c4884fa8ca49e4fb67a343ea0f8518b782890973bf9d48760c09fd04ace6eaba15b7559cc76e8deffe360f287dbac17c150253d2b897dc9b901",
+        "disclosed": [
+          {
+            "label": "trade.time",
+            "value": 1700000000,
+            "salt": "95091f4f36aedc9a9acb4950609a8342b048a5b736d0416e0e9791f768b7bd9b",
+            "index": 3,
+            "path": [
+              "df1643344afe134e05d6526b4d3a1dfea4c42cfd56f67fc1c2463496a6bc31bb",
+              "7fecd1a7e9c65f937227b0e02fa3f83dde1b8d80f7291e78703f28b9ed8320df",
+              "1e97bb6cf9b4f66d04295f5a38b55c2834a19f0e0e4612ad89e6c17694b8e762"
+            ]
+          }
+        ]
+      },
+      "reason": "signed outside its key's window"
+    },
+    {
+      "name": "step 5: trailing garbage after the signature",
+      "disclosure": {
+        "statement": {
+          "v": 1,
+          "kind": "entry",
+          "id": "01JTESTVECTOR0000000000000",
+          "rev": 1,
+          "key": "test-2026a",
+          "tier": "ledger_assured",
+          "source": "IEconService/GetTradeHistory",
+          "fetched_at": 1700000100,
+          "issued_at": 1700000200,
+          "backfilled": false,
+          "n": 8,
+          "root": "307639b4caf0b837e7ada2be26c765872c90aeabbcffb9c5fc132335f6326fd2"
+        },
+        "sig": "a2f65ab4e816d5a369a2c50ebbc92551e6d3adfa4031095575568e7a629f244eb36dfefc8ada45d1979de36b9f3cf27a117cc6f298b0a8466acc1abfd3d4a401zz",
+        "disclosed": [
+          {
+            "label": "trade.time",
+            "value": 1700000000,
+            "salt": "95091f4f36aedc9a9acb4950609a8342b048a5b736d0416e0e9791f768b7bd9b",
+            "index": 3,
+            "path": [
+              "df1643344afe134e05d6526b4d3a1dfea4c42cfd56f67fc1c2463496a6bc31bb",
+              "7fecd1a7e9c65f937227b0e02fa3f83dde1b8d80f7291e78703f28b9ed8320df",
+              "1e97bb6cf9b4f66d04295f5a38b55c2834a19f0e0e4612ad89e6c17694b8e762"
+            ]
+          }
+        ]
+      },
+      "reason": "bad signature"
+    },
+    {
+      "name": "step 6: n is not a multiple of 8 (layout 1)",
+      "disclosure": {
+        "statement": {
+          "v": 1,
+          "kind": "entry",
+          "id": "01JTESTVECTOR0000000000000",
+          "rev": 1,
+          "key": "test-2026a",
+          "tier": "ledger_assured",
+          "source": "IEconService/GetTradeHistory",
+          "fetched_at": 1700000100,
+          "issued_at": 1700000200,
+          "backfilled": false,
+          "n": 12,
+          "root": "307639b4caf0b837e7ada2be26c765872c90aeabbcffb9c5fc132335f6326fd2"
+        },
+        "sig": "a0217bef016f52cc238d7b64cf4eea5abe60a1bb072bceb1b4ea5165c7f6ea39de1bce9212a1dfc2c4bffece62fa301f6bdf16ab76df859c9b5eb314491ff10d",
+        "disclosed": [
+          {
+            "label": "trade.time",
+            "value": 1700000000,
+            "salt": "95091f4f36aedc9a9acb4950609a8342b048a5b736d0416e0e9791f768b7bd9b",
+            "index": 3,
+            "path": [
+              "df1643344afe134e05d6526b4d3a1dfea4c42cfd56f67fc1c2463496a6bc31bb",
+              "7fecd1a7e9c65f937227b0e02fa3f83dde1b8d80f7291e78703f28b9ed8320df",
+              "1e97bb6cf9b4f66d04295f5a38b55c2834a19f0e0e4612ad89e6c17694b8e762"
+            ]
+          }
+        ]
+      },
+      "reason": "malformed statement"
+    },
+    {
+      "name": "step 6: n is no power of two of at least 16 (layout 2)",
+      "disclosure": {
+        "statement": {
+          "v": 1,
+          "kind": "entry",
+          "id": "01JTESTVECTOR0000000000000",
+          "rev": 1,
+          "key": "test-2026a",
+          "tier": "ledger_assured",
+          "source": "IEconService/GetTradeHistory",
+          "fetched_at": 1700000100,
+          "issued_at": 1700000200,
+          "backfilled": false,
+          "n": 8,
+          "root": "307639b4caf0b837e7ada2be26c765872c90aeabbcffb9c5fc132335f6326fd2",
+          "layout": 2
+        },
+        "sig": "10134b879fe84ec0832cac6b9d0312249b2c771924433b03cfca6d6c011bcd72686b314a39910f0d9b28128999b67d9fef3002c53410cd142476f766e8c58e02",
+        "disclosed": [
+          {
+            "label": "trade.time",
+            "value": 1700000000,
+            "salt": "95091f4f36aedc9a9acb4950609a8342b048a5b736d0416e0e9791f768b7bd9b",
+            "index": 3,
+            "path": [
+              "df1643344afe134e05d6526b4d3a1dfea4c42cfd56f67fc1c2463496a6bc31bb",
+              "7fecd1a7e9c65f937227b0e02fa3f83dde1b8d80f7291e78703f28b9ed8320df",
+              "1e97bb6cf9b4f66d04295f5a38b55c2834a19f0e0e4612ad89e6c17694b8e762"
+            ]
+          }
+        ]
+      },
+      "reason": "malformed statement"
+    },
+    {
+      "name": "step 7: steam_proven without its Steam backing",
+      "disclosure": {
+        "statement": {
+          "v": 1,
+          "kind": "entry",
+          "id": "01JTESTVECTOR0000000000000",
+          "rev": 1,
+          "key": "test-2026a",
+          "tier": "steam_proven",
+          "source": "IEconService/GetTradeHistory",
+          "fetched_at": 1700000100,
+          "issued_at": 1700000200,
+          "backfilled": false,
+          "n": 8,
+          "root": "307639b4caf0b837e7ada2be26c765872c90aeabbcffb9c5fc132335f6326fd2"
+        },
+        "sig": "a56f8a7ed1d6374edb0da61f0b2cb93e35ef9836a71b5834c2f20393b65f2dbe5b234568a1b4eeb3521dea8309b29f08fa6204c8645761cf928879f90883c002",
+        "disclosed": [
+          {
+            "label": "trade.time",
+            "value": 1700000000,
+            "salt": "95091f4f36aedc9a9acb4950609a8342b048a5b736d0416e0e9791f768b7bd9b",
+            "index": 3,
+            "path": [
+              "df1643344afe134e05d6526b4d3a1dfea4c42cfd56f67fc1c2463496a6bc31bb",
+              "7fecd1a7e9c65f937227b0e02fa3f83dde1b8d80f7291e78703f28b9ed8320df",
+              "1e97bb6cf9b4f66d04295f5a38b55c2834a19f0e0e4612ad89e6c17694b8e762"
+            ]
+          }
+        ]
+      },
+      "reason": "inconsistent statement: steam_proven, and only it, names its Steam proofs"
+    },
+    {
+      "name": "step 7: a month between fetch and issue, not marked backfilled",
+      "disclosure": {
+        "statement": {
+          "v": 1,
+          "kind": "entry",
+          "id": "01JTESTVECTOR0000000000000",
+          "rev": 1,
+          "key": "test-2026a",
+          "tier": "ledger_assured",
+          "source": "IEconService/GetTradeHistory",
+          "fetched_at": 1700000100,
+          "issued_at": 1702592100,
+          "backfilled": false,
+          "n": 8,
+          "root": "307639b4caf0b837e7ada2be26c765872c90aeabbcffb9c5fc132335f6326fd2"
+        },
+        "sig": "907baf8c887953a0f51519e678216785b95c3e5c8c874da3d6c24265ff49a70283c46fd3ac9149ae5fed1c86bcf81f9194c97aa8a387aa89b6a289177ffc4906",
+        "disclosed": [
+          {
+            "label": "trade.time",
+            "value": 1700000000,
+            "salt": "95091f4f36aedc9a9acb4950609a8342b048a5b736d0416e0e9791f768b7bd9b",
+            "index": 3,
+            "path": [
+              "df1643344afe134e05d6526b4d3a1dfea4c42cfd56f67fc1c2463496a6bc31bb",
+              "7fecd1a7e9c65f937227b0e02fa3f83dde1b8d80f7291e78703f28b9ed8320df",
+              "1e97bb6cf9b4f66d04295f5a38b55c2834a19f0e0e4612ad89e6c17694b8e762"
+            ]
+          }
+        ]
+      },
+      "reason": "inconsistent statement: issued over a day after the fetch, yet not marked backfilled"
+    },
+    {
+      "name": "step 8: a padding leaf disclosed",
+      "disclosure": {
+        "statement": {
+          "v": 1,
+          "kind": "entry",
+          "id": "01JTESTVECTOR0000000000000",
+          "rev": 1,
+          "key": "test-2026a",
+          "tier": "ledger_assured",
+          "source": "IEconService/GetTradeHistory",
+          "fetched_at": 1700000100,
+          "issued_at": 1700000200,
+          "backfilled": false,
+          "n": 8,
+          "root": "307639b4caf0b837e7ada2be26c765872c90aeabbcffb9c5fc132335f6326fd2"
+        },
+        "sig": "a2f65ab4e816d5a369a2c50ebbc92551e6d3adfa4031095575568e7a629f244eb36dfefc8ada45d1979de36b9f3cf27a117cc6f298b0a8466acc1abfd3d4a401",
+        "disclosed": [
+          {
+            "label": "trade.time",
+            "value": 1700000000,
+            "salt": "95091f4f36aedc9a9acb4950609a8342b048a5b736d0416e0e9791f768b7bd9b",
+            "index": 3,
+            "path": [
+              "df1643344afe134e05d6526b4d3a1dfea4c42cfd56f67fc1c2463496a6bc31bb",
+              "7fecd1a7e9c65f937227b0e02fa3f83dde1b8d80f7291e78703f28b9ed8320df",
+              "1e97bb6cf9b4f66d04295f5a38b55c2834a19f0e0e4612ad89e6c17694b8e762"
+            ]
+          },
+          {
+            "label": "pad.0",
+            "value": "3632ef466570d70d8f2eaecaf888c4fa",
+            "salt": "40edbcff59df7b4ceb2d416cc61132ad5e2f071c4ab71e82a1ab4716fb993d6a",
+            "index": 1,
+            "path": [
+              "bd6a37dbbee02b8dca334c75eff4421c4dfb67857bd3264a8c496fcad7fae646",
+              "5fd96d62e9ac15363698071726c19b92944e6d998fb18cb4772e4ced31679e4e",
+              "1e97bb6cf9b4f66d04295f5a38b55c2834a19f0e0e4612ad89e6c17694b8e762"
+            ]
+          }
+        ]
+      },
+      "reason": "pad.0: padding is never disclosed"
+    },
+    {
+      "name": "step 8: a salt in uppercase hex",
+      "disclosure": {
+        "statement": {
+          "v": 1,
+          "kind": "entry",
+          "id": "01JTESTVECTOR0000000000000",
+          "rev": 1,
+          "key": "test-2026a",
+          "tier": "ledger_assured",
+          "source": "IEconService/GetTradeHistory",
+          "fetched_at": 1700000100,
+          "issued_at": 1700000200,
+          "backfilled": false,
+          "n": 8,
+          "root": "307639b4caf0b837e7ada2be26c765872c90aeabbcffb9c5fc132335f6326fd2"
+        },
+        "sig": "a2f65ab4e816d5a369a2c50ebbc92551e6d3adfa4031095575568e7a629f244eb36dfefc8ada45d1979de36b9f3cf27a117cc6f298b0a8466acc1abfd3d4a401",
+        "disclosed": [
+          {
+            "label": "trade.time",
+            "value": 1700000000,
+            "salt": "95091F4F36AEDC9A9ACB4950609A8342B048A5B736D0416E0E9791F768B7BD9B",
+            "index": 3,
+            "path": [
+              "df1643344afe134e05d6526b4d3a1dfea4c42cfd56f67fc1c2463496a6bc31bb",
+              "7fecd1a7e9c65f937227b0e02fa3f83dde1b8d80f7291e78703f28b9ed8320df",
+              "1e97bb6cf9b4f66d04295f5a38b55c2834a19f0e0e4612ad89e6c17694b8e762"
+            ]
+          }
+        ]
+      },
+      "reason": "trade.time: bad salt"
+    },
+    {
+      "name": "steps in order: an unknown key and an unknown tier",
+      "disclosure": {
+        "statement": {
+          "v": 1,
+          "kind": "entry",
+          "id": "01JTESTVECTOR0000000000000",
+          "rev": 1,
+          "key": "nobody",
+          "tier": "gold",
+          "source": "IEconService/GetTradeHistory",
+          "fetched_at": 1700000100,
+          "issued_at": 1700000200,
+          "backfilled": false,
+          "n": 8,
+          "root": "307639b4caf0b837e7ada2be26c765872c90aeabbcffb9c5fc132335f6326fd2"
+        },
+        "sig": "a2f65ab4e816d5a369a2c50ebbc92551e6d3adfa4031095575568e7a629f244eb36dfefc8ada45d1979de36b9f3cf27a117cc6f298b0a8466acc1abfd3d4a401",
+        "disclosed": [
+          {
+            "label": "trade.time",
+            "value": 1700000000,
+            "salt": "95091f4f36aedc9a9acb4950609a8342b048a5b736d0416e0e9791f768b7bd9b",
+            "index": 3,
+            "path": [
+              "df1643344afe134e05d6526b4d3a1dfea4c42cfd56f67fc1c2463496a6bc31bb",
+              "7fecd1a7e9c65f937227b0e02fa3f83dde1b8d80f7291e78703f28b9ed8320df",
+              "1e97bb6cf9b4f66d04295f5a38b55c2834a19f0e0e4612ad89e6c17694b8e762"
+            ]
+          }
+        ]
+      },
+      "reason": "unknown or retired signing key"
+    },
+    {
+      "name": "steps in order: a bad signature and an unknown tier",
+      "disclosure": {
+        "statement": {
+          "v": 1,
+          "kind": "entry",
+          "id": "01JTESTVECTOR0000000000000",
+          "rev": 1,
+          "key": "test-2026a",
+          "tier": "gold",
+          "source": "IEconService/GetTradeHistory",
+          "fetched_at": 1700000100,
+          "issued_at": 1700000200,
+          "backfilled": false,
+          "n": 8,
+          "root": "307639b4caf0b837e7ada2be26c765872c90aeabbcffb9c5fc132335f6326fd2"
+        },
+        "sig": "a2f65ab4e816d5a369a2c50ebbc92551e6d3adfa4031095575568e7a629f244eb36dfefc8ada45d1979de36b9f3cf27a117cc6f298b0a8466acc1abfd3d4a401",
+        "disclosed": [
+          {
+            "label": "trade.time",
+            "value": 1700000000,
+            "salt": "95091f4f36aedc9a9acb4950609a8342b048a5b736d0416e0e9791f768b7bd9b",
+            "index": 3,
+            "path": [
+              "df1643344afe134e05d6526b4d3a1dfea4c42cfd56f67fc1c2463496a6bc31bb",
+              "7fecd1a7e9c65f937227b0e02fa3f83dde1b8d80f7291e78703f28b9ed8320df",
+              "1e97bb6cf9b4f66d04295f5a38b55c2834a19f0e0e4612ad89e6c17694b8e762"
+            ]
+          }
+        ]
+      },
+      "reason": "bad signature"
+    }
+  ]
+}

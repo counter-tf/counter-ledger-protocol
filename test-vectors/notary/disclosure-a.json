@@ -1,0 +1,30 @@
+{
+  "statement": {
+    "v": 1,
+    "kind": "entry",
+    "id": "01JTESTVECTOR0000000000000",
+    "rev": 1,
+    "key": "test-2026a",
+    "tier": "ledger_assured",
+    "source": "IEconService/GetTradeHistory",
+    "fetched_at": 1700000100,
+    "issued_at": 1700000200,
+    "backfilled": false,
+    "n": 8,
+    "root": "307639b4caf0b837e7ada2be26c765872c90aeabbcffb9c5fc132335f6326fd2"
+  },
+  "sig": "a2f65ab4e816d5a369a2c50ebbc92551e6d3adfa4031095575568e7a629f244eb36dfefc8ada45d1979de36b9f3cf27a117cc6f298b0a8466acc1abfd3d4a401",
+  "disclosed": [
+    {
+      "label": "trade.time",
+      "value": 1700000000,
+      "salt": "95091f4f36aedc9a9acb4950609a8342b048a5b736d0416e0e9791f768b7bd9b",
+      "index": 3,
+      "path": [
+        "df1643344afe134e05d6526b4d3a1dfea4c42cfd56f67fc1c2463496a6bc31bb",
+        "7fecd1a7e9c65f937227b0e02fa3f83dde1b8d80f7291e78703f28b9ed8320df",
+        "1e97bb6cf9b4f66d04295f5a38b55c2834a19f0e0e4612ad89e6c17694b8e762"
+      ]
+    }
+  ]
+}

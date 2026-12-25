@@ -1,0 +1,106 @@
+{
+  "trade": {
+    "tradeid": "4000000000000000001",
+    "steamid_other": "76561190000000001",
+    "time_init": 1700000000,
+    "status": 3,
+    "assets_received": [],
+    "assets_given": [
+      {
+        "appid": 440,
+        "assetid": "11000000001",
+        "new_assetid": "12000000001",
+        "classid": "101",
+        "instanceid": "0",
+        "amount": "1"
+      }
+    ]
+  },
+  "account": "76561190000000002",
+  "secret": "4242424242424242424242424242424242424242424242424242424242424242",
+  "facts": {
+    "trade.id": "4000000000000000001",
+    "trade.time": 1700000000,
+    "trade.status": 3,
+    "party.lo": "76561190000000001",
+    "party.hi": "76561190000000002",
+    "asset.0": {
+      "dir": "hi>lo",
+      "appid": "440",
+      "assetid": "11000000001",
+      "new_assetid": "12000000001",
+      "classid": "101",
+      "instanceid": "0",
+      "amount": "1"
+    },
+    "pad.0": "3632ef466570d70d8f2eaecaf888c4fa",
+    "pad.1": "9f46a5a508f45c1bcb169c06a0ad9a91"
+  },
+  "leaves": [
+    {
+      "label": "party.hi",
+      "salt": "369e68f74d24c48f983ab9c80bde89679320d40e26298ade3271ee53f6aeae69",
+      "canonical_pair": "[\"party.hi\",\"76561190000000002\"]",
+      "leaf": "bd6a37dbbee02b8dca334c75eff4421c4dfb67857bd3264a8c496fcad7fae646"
+    },
+    {
+      "label": "pad.0",
+      "salt": "40edbcff59df7b4ceb2d416cc61132ad5e2f071c4ab71e82a1ab4716fb993d6a",
+      "canonical_pair": "[\"pad.0\",\"3632ef466570d70d8f2eaecaf888c4fa\"]",
+      "leaf": "6812631aee6ba19edc923dd52d5839ebe5360521c9cc1929d701cb73e1632e9d"
+    },
+    {
+      "label": "trade.id",
+      "salt": "932ba532fda1be960d58223218afae89bef292fdc0a5e2c4300cee0749143e03",
+      "canonical_pair": "[\"trade.id\",\"4000000000000000001\"]",
+      "leaf": "df1643344afe134e05d6526b4d3a1dfea4c42cfd56f67fc1c2463496a6bc31bb"
+    },
+    {
+      "label": "trade.time",
+      "salt": "95091f4f36aedc9a9acb4950609a8342b048a5b736d0416e0e9791f768b7bd9b",
+      "canonical_pair": "[\"trade.time\",1700000000]",
+      "leaf": "5901869f8e1aab6ad23b89273d5394db790bf8ff0004a0ac3f788f2d14a2c4f9"
+    },
+    {
+      "label": "pad.1",
+      "salt": "be3924f4c47ec2acd9a64a8fd87eb77517e1b54e47795b8b431ae8f54eb1c1dd",
+      "canonical_pair": "[\"pad.1\",\"9f46a5a508f45c1bcb169c06a0ad9a91\"]",
+      "leaf": "f68a81443ebe2531e42ec37fbb413f988bbc3b34c47d8bd5715470833c6b0888"
+    },
+    {
+      "label": "party.lo",
+      "salt": "c57e07287fb40e66376b563f5ccc25ccc7a8d15213db61c854247ffe8534ee01",
+      "canonical_pair": "[\"party.lo\",\"76561190000000001\"]",
+      "leaf": "682e8a6fc1d0dd07a65c57b9861a714d5bb52bd4abd146602abd580014e6fe8e"
+    },
+    {
+      "label": "trade.status",
+      "salt": "ce690472d6351e73594cd9bc5f80ec8b3fd1a89dd14355a593c846ad4124eb93",
+      "canonical_pair": "[\"trade.status\",3]",
+      "leaf": "e8e51bdca9742b0917a623fce4f44040b665a5851616d2e940ba24a42a75c08f"
+    },
+    {
+      "label": "asset.0",
+      "salt": "ef0e2ecd535f56781ef9a6ef7dfe96b1df2643f71f0f79fa5a3544cd4750be88",
+      "canonical_pair": "[\"asset.0\",{\"amount\":\"1\",\"appid\":\"440\",\"assetid\":\"11000000001\",\"classid\":\"101\",\"dir\":\"hi>lo\",\"instanceid\":\"0\",\"new_assetid\":\"12000000001\"}]",
+      "leaf": "62526dc752443cc23562a171e80d1a8dfb2802134591e08ef370b4d287c69e9f"
+    }
+  ],
+  "statement": {
+    "v": 1,
+    "kind": "entry",
+    "id": "01JTESTVECTOR0000000000000",
+    "rev": 1,
+    "key": "test-2026a",
+    "tier": "ledger_assured",
+    "source": "IEconService/GetTradeHistory",
+    "fetched_at": 1700000100,
+    "issued_at": 1700000200,
+    "backfilled": false,
+    "n": 8,
+    "root": "307639b4caf0b837e7ada2be26c765872c90aeabbcffb9c5fc132335f6326fd2"
+  },
+  "statement_canonical": "{\"backfilled\":false,\"fetched_at\":1700000100,\"id\":\"01JTESTVECTOR0000000000000\",\"issued_at\":1700000200,\"key\":\"test-2026a\",\"kind\":\"entry\",\"n\":8,\"rev\":1,\"root\":\"307639b4caf0b837e7ada2be26c765872c90aeabbcffb9c5fc132335f6326fd2\",\"source\":\"IEconService/GetTradeHistory\",\"tier\":\"ledger_assured\",\"v\":1}",
+  "sig": "a2f65ab4e816d5a369a2c50ebbc92551e6d3adfa4031095575568e7a629f244eb36dfefc8ada45d1979de36b9f3cf27a117cc6f298b0a8466acc1abfd3d4a401",
+  "log_leaf": "596316f01859cfded61b34f04d4c5780f678c910894901ab089d8bf06abbf331"
+}

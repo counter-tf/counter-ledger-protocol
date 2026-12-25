@@ -1,0 +1,13 @@
+{
+  "steamid": 76561190000000002,
+  "freshness": {
+    "seen_at": "2026-11-02T09:14:05Z",
+    "source": "steam_web_api",
+    "stale_after": "2026-11-02T10:14:05Z",
+    "state": "fresh",
+    "checked_at": "2026-11-02T09:14:05Z",
+    "snapshot": 41,
+    "cursor": "c_0000000000123456"
+  },
+  "private_copy": false
+}

@@ -1,0 +1,18 @@
+{
+  "words": "high",
+  "score": 0.81,
+  "bans": [
+    {
+      "kind": "backpack_tf",
+      "since": "2025-02-01T00:00:00Z",
+      "source": "backpack.tf"
+    },
+    {
+      "kind": "steam_trade",
+      "source": "Steam"
+    }
+  ],
+  "account_age_days": 41,
+  "associations": 2,
+  "read_at": "2026-11-02T07:00:00Z"
+}

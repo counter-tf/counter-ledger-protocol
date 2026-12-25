@@ -1,0 +1,10 @@
+{
+  "id": "con_01JTESTCONSENT0000000001",
+  "kind": "share",
+  "scopes": [
+    "deals"
+  ],
+  "granted_at": "2026-10-31T10:00:00Z",
+  "revoked_at": "2026-11-01T10:00:00Z",
+  "terms_version": "clp-consent/1"
+}

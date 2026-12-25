@@ -1,0 +1,33 @@
+{
+  "about": "Synthetic clp/1 notary vectors. Seeds: record key bytes 00..1f, log key 20..3f, witness 40..5f.",
+  "record_key": {
+    "key_id": "test-2026a",
+    "seed": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "public": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg="
+  },
+  "log_key": {
+    "key_id": "test-log-2026a",
+    "seed": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+    "public": "Kay64UG8yvCyLhqU000LxzYeUm0L/hLIl5S8kyKWbdc="
+  },
+  "witness_key": {
+    "name": "witness.example/w1",
+    "seed": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f",
+    "public": "JUO5L/EJVRFHatyDadtt3JM2ZaEZeN2hQE7hBmypVZ0="
+  },
+  "checkpoint_body": "ledger.example/clp/log\n6\nuM3g8+O4QQDTyF4JxRf8Qs+qiJFfRU2KdSKhFzL+QNg=\n",
+  "anchored_digest": "7e0b9d7778c9827f19e80ef29093fb7add27bf2890be674235bce0b8dbb2939b",
+  "ots": {
+    "nonce": "a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5",
+    "after_append_sha256": "06b130752ca1035262c1e59e6d167687ec78c4cc6e0943280559d850c40246e5",
+    "pending_calendar": "https://calendar.ledger.example",
+    "attested_synthetic": {
+      "height": 800000,
+      "merkle_root_claimed": "e54602c450d859052843096eccc478ec8776166d9ee5c1625203a12c7530b106",
+      "note": "structure only: it does not match the real block 800000"
+    }
+  },
+  "entry_a_root": "307639b4caf0b837e7ada2be26c765872c90aeabbcffb9c5fc132335f6326fd2",
+  "entry_b_root": "90394d827d365ad2ccfc0ab6d842a6365350ec8453d56e8f3190907459d84c3d",
+  "log_root_6": "b8cde0f3e3b84100d3c85e09c517fc42cfaa88915f454d8a7522a11732fe40d8"
+}

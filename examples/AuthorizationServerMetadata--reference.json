@@ -1,0 +1,36 @@
+{
+  "issuer": "https://ledger.example",
+  "authorization_endpoint": "https://ledger.example/oauth/authorize",
+  "token_endpoint": "https://ledger.example/oauth/token",
+  "revocation_endpoint": "https://ledger.example/oauth/revoke",
+  "introspection_endpoint": "https://ledger.example/oauth/introspect",
+  "registration_endpoint": "https://ledger.example/oauth/register",
+  "scopes_supported": [
+    "inventory:read",
+    "ledger:read",
+    "ledger:write",
+    "offers",
+    "notary",
+    "share",
+    "valuation:read"
+  ],
+  "response_types_supported": [
+    "code"
+  ],
+  "grant_types_supported": [
+    "authorization_code",
+    "refresh_token",
+    "client_credentials"
+  ],
+  "code_challenge_methods_supported": [
+    "S256"
+  ],
+  "token_endpoint_auth_methods_supported": [
+    "none",
+    "private_key_jwt"
+  ],
+  "dpop_signing_alg_values_supported": [
+    "EdDSA",
+    "ES256"
+  ]
+}

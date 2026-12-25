@@ -1,0 +1,30 @@
+{
+  "unit_id": "11500000007",
+  "original_id": "11500000007",
+  "look": {
+    "defindex": 200,
+    "quality": 11,
+    "spells": [
+      "Exorcism"
+    ],
+    "sku": "200;11"
+  },
+  "chain": [
+    {
+      "from": "13000000020",
+      "to": "14000000020",
+      "at": "2023-11-15T22:13:20Z",
+      "reason": "trade"
+    }
+  ],
+  "stints": [
+    {
+      "entered_at": "2023-11-15T22:13:20Z",
+      "entered_deal": "deal_000123",
+      "basis": {
+        "keys": "2"
+      },
+      "basis_kind": "fact"
+    }
+  ]
+}

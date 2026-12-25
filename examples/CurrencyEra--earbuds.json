@@ -1,0 +1,7 @@
+{
+  "currency": "earbuds",
+  "from": "2011-06-01T00:00:00Z",
+  "to": "2012-06-01T00:00:00Z",
+  "keys_per_unit": "9",
+  "source": "backpack.tf price history"
+}

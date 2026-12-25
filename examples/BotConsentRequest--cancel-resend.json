@@ -1,0 +1,7 @@
+{
+  "account": "76561190000000004",
+  "scopes": [
+    "cancel",
+    "resend"
+  ]
+}

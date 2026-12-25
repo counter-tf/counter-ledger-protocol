@@ -1,0 +1,24 @@
+{
+  "id": "asc_000014",
+  "kind": "bot_user",
+  "members": [
+    {
+      "steamid": "76561190000000004",
+      "role": "bot"
+    },
+    {
+      "steamid": "76561190000000005",
+      "role": "user"
+    }
+  ],
+  "service": "gladiator.tf",
+  "valid_from": "2026-03-01",
+  "valid_to": "2026-07-15",
+  "source": "suggested",
+  "standing": "accepted",
+  "provenance": "Suggested by a trader, accepted by a reviewer",
+  "evidence": [
+    "https://steamcommunity.com/profiles/76561190000000004"
+  ],
+  "updated_at": "2026-10-31T12:00:00Z"
+}

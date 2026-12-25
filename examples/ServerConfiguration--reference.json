@@ -1,0 +1,60 @@
+{
+  "protocol": "clp/1",
+  "versions": [
+    "1.0"
+  ],
+  "classes": [
+    "core",
+    "inventory",
+    "inventory-compat",
+    "feed",
+    "records",
+    "valuation",
+    "notary",
+    "sharing",
+    "associations",
+    "offers"
+  ],
+  "extensions": [],
+  "api_base": "https://ledger.example/v1",
+  "oauth_metadata": "https://ledger.example/.well-known/oauth-authorization-server",
+  "notary_discovery": "https://ledger.example/.well-known/ledger-confirmation",
+  "steam_compat_base": "https://ledger.example",
+  "schemas": "https://ledger.example/v1/schemas/clp.schema.json",
+  "providers": [
+    "price-assistant"
+  ],
+  "security_contact": "mailto:security@ledger.example",
+  "limits": [
+    {
+      "tier": "anonymous",
+      "policies": {
+        "read": {
+          "per_minute": 30,
+          "per_day": 2000
+        },
+        "notary-confirm": {
+          "per_minute": 30,
+          "per_day": 2000
+        }
+      }
+    },
+    {
+      "tier": "api_key",
+      "policies": {
+        "read": {
+          "per_minute": 120,
+          "per_day": 20000
+        },
+        "inventory": {
+          "per_minute": 60,
+          "per_day": 10000
+        },
+        "valuation": {
+          "per_minute": 20,
+          "per_day": 2000
+        }
+      }
+    }
+  ]
+}

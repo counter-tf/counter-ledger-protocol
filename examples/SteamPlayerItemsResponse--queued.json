@@ -1,0 +1,6 @@
+{
+  "result": {
+    "status": 2,
+    "statusDetail": "not cached yet; a read is queued"
+  }
+}

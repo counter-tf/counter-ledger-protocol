@@ -1,0 +1,13 @@
+Counter Ledger Protocol (clp/1) and Ledger Confirmation Protocol (lcp/1)
+Copyright 2026 Joe Lawson, operator of the counter.tf services (https://about.counter.tf/terms)
+
+The specification text (spec/ and the repository's prose) is licensed under the Creative Commons Attribution 4.0
+International licence (LICENSES/CC-BY-4.0.txt).
+
+The schemas, examples, test vectors and tools (schemas/, examples/, test-vectors/, tools/, package.json) are licensed
+under the Apache License, Version 2.0 (LICENSES/Apache-2.0.txt).
+
+The test vectors are synthetic: their keys come from fixed public seeds, their SteamIDs lie below the individual-account
+base, and their hosts are .example names. They describe no real account, trade or item.
+
+Steam is a trademark of Valve Corporation. This project is not affiliated with or endorsed by Valve.

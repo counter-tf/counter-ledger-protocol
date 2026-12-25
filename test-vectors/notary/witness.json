@@ -1,0 +1,7 @@
+{
+  "name": "witness.example/w1",
+  "verifier_key": "witness.example/w1+b72bab2e+BCVDuS/xCVURR2rcg2nbbdyTNmWhGXjdoUBO4QZsqVWd",
+  "operator": "Example Witness Operator",
+  "url": "https://witness.example/",
+  "since": "2023-11-14T00:00:00Z"
+}

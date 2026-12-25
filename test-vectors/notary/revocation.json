@@ -1,0 +1,191 @@
+{
+  "about": "clp-05 §6 step 4. The key was revoked at revoked_at; its revoke record is at log index revoke_index and voids from void_from_index. log_index is the statement's own index, as step 12 checked it (null: not checked).",
+  "key": {
+    "key_id": "test-2026r",
+    "purpose": "record",
+    "alg": "Ed25519",
+    "public": "F0VTtFbd38aQjsqxwQH+arIeK6oGF3lbfUOmNIKZP9U=",
+    "not_before": "2023-11-14T00:00:00Z",
+    "revoked_at": "2023-11-18T09:33:20Z",
+    "revoked_reason": "compromised (synthetic)",
+    "revoke_index": 10,
+    "void_from_index": 8
+  },
+  "cases": [
+    {
+      "name": "signed before the revocation and logged before its revoke record",
+      "disclosure": {
+        "statement": {
+          "v": 1,
+          "kind": "entry",
+          "id": "01JTESTVECTOR0000000000003",
+          "rev": 1,
+          "key": "test-2026r",
+          "tier": "ledger_assured",
+          "source": "IEconService/GetTradeHistory",
+          "fetched_at": 1700199900,
+          "issued_at": 1700200000,
+          "backfilled": false,
+          "n": 8,
+          "root": "307639b4caf0b837e7ada2be26c765872c90aeabbcffb9c5fc132335f6326fd2"
+        },
+        "sig": "e145ba865b78b7d6f55805f852b41909b2402598dc25d5d0d0ab00f497504f0c5c5c84f4d0cfa08244d6769381b8ea11d1414ef0f15a421bd8dda2cc899b4605",
+        "disclosed": [
+          {
+            "label": "trade.time",
+            "value": 1700000000,
+            "salt": "95091f4f36aedc9a9acb4950609a8342b048a5b736d0416e0e9791f768b7bd9b",
+            "index": 3,
+            "path": [
+              "df1643344afe134e05d6526b4d3a1dfea4c42cfd56f67fc1c2463496a6bc31bb",
+              "7fecd1a7e9c65f937227b0e02fa3f83dde1b8d80f7291e78703f28b9ed8320df",
+              "1e97bb6cf9b4f66d04295f5a38b55c2834a19f0e0e4612ad89e6c17694b8e762"
+            ]
+          }
+        ]
+      },
+      "log_index": 7,
+      "expect": "ok"
+    },
+    {
+      "name": "signed before the revocation, logged after its revoke record (a thief's backdated statement)",
+      "disclosure": {
+        "statement": {
+          "v": 1,
+          "kind": "entry",
+          "id": "01JTESTVECTOR0000000000003",
+          "rev": 1,
+          "key": "test-2026r",
+          "tier": "ledger_assured",
+          "source": "IEconService/GetTradeHistory",
+          "fetched_at": 1700199900,
+          "issued_at": 1700200000,
+          "backfilled": false,
+          "n": 8,
+          "root": "307639b4caf0b837e7ada2be26c765872c90aeabbcffb9c5fc132335f6326fd2"
+        },
+        "sig": "e145ba865b78b7d6f55805f852b41909b2402598dc25d5d0d0ab00f497504f0c5c5c84f4d0cfa08244d6769381b8ea11d1414ef0f15a421bd8dda2cc899b4605",
+        "disclosed": [
+          {
+            "label": "trade.time",
+            "value": 1700000000,
+            "salt": "95091f4f36aedc9a9acb4950609a8342b048a5b736d0416e0e9791f768b7bd9b",
+            "index": 3,
+            "path": [
+              "df1643344afe134e05d6526b4d3a1dfea4c42cfd56f67fc1c2463496a6bc31bb",
+              "7fecd1a7e9c65f937227b0e02fa3f83dde1b8d80f7291e78703f28b9ed8320df",
+              "1e97bb6cf9b4f66d04295f5a38b55c2834a19f0e0e4612ad89e6c17694b8e762"
+            ]
+          }
+        ]
+      },
+      "log_index": 12,
+      "expect": "logged after its key's revocation"
+    },
+    {
+      "name": "signed before the revocation, logged after the last head anchored before the compromise but before its revoke record (a thief with the database)",
+      "disclosure": {
+        "statement": {
+          "v": 1,
+          "kind": "entry",
+          "id": "01JTESTVECTOR0000000000003",
+          "rev": 1,
+          "key": "test-2026r",
+          "tier": "ledger_assured",
+          "source": "IEconService/GetTradeHistory",
+          "fetched_at": 1700199900,
+          "issued_at": 1700200000,
+          "backfilled": false,
+          "n": 8,
+          "root": "307639b4caf0b837e7ada2be26c765872c90aeabbcffb9c5fc132335f6326fd2"
+        },
+        "sig": "e145ba865b78b7d6f55805f852b41909b2402598dc25d5d0d0ab00f497504f0c5c5c84f4d0cfa08244d6769381b8ea11d1414ef0f15a421bd8dda2cc899b4605",
+        "disclosed": [
+          {
+            "label": "trade.time",
+            "value": 1700000000,
+            "salt": "95091f4f36aedc9a9acb4950609a8342b048a5b736d0416e0e9791f768b7bd9b",
+            "index": 3,
+            "path": [
+              "df1643344afe134e05d6526b4d3a1dfea4c42cfd56f67fc1c2463496a6bc31bb",
+              "7fecd1a7e9c65f937227b0e02fa3f83dde1b8d80f7291e78703f28b9ed8320df",
+              "1e97bb6cf9b4f66d04295f5a38b55c2834a19f0e0e4612ad89e6c17694b8e762"
+            ]
+          }
+        ]
+      },
+      "log_index": 9,
+      "expect": "logged after its key's compromise"
+    },
+    {
+      "name": "signed before the revocation, log order not checked",
+      "disclosure": {
+        "statement": {
+          "v": 1,
+          "kind": "entry",
+          "id": "01JTESTVECTOR0000000000003",
+          "rev": 1,
+          "key": "test-2026r",
+          "tier": "ledger_assured",
+          "source": "IEconService/GetTradeHistory",
+          "fetched_at": 1700199900,
+          "issued_at": 1700200000,
+          "backfilled": false,
+          "n": 8,
+          "root": "307639b4caf0b837e7ada2be26c765872c90aeabbcffb9c5fc132335f6326fd2"
+        },
+        "sig": "e145ba865b78b7d6f55805f852b41909b2402598dc25d5d0d0ab00f497504f0c5c5c84f4d0cfa08244d6769381b8ea11d1414ef0f15a421bd8dda2cc899b4605",
+        "disclosed": [
+          {
+            "label": "trade.time",
+            "value": 1700000000,
+            "salt": "95091f4f36aedc9a9acb4950609a8342b048a5b736d0416e0e9791f768b7bd9b",
+            "index": 3,
+            "path": [
+              "df1643344afe134e05d6526b4d3a1dfea4c42cfd56f67fc1c2463496a6bc31bb",
+              "7fecd1a7e9c65f937227b0e02fa3f83dde1b8d80f7291e78703f28b9ed8320df",
+              "1e97bb6cf9b4f66d04295f5a38b55c2834a19f0e0e4612ad89e6c17694b8e762"
+            ]
+          }
+        ]
+      },
+      "log_index": null,
+      "expect": "signed by a key later revoked; log order not checked"
+    },
+    {
+      "name": "signed after the revocation",
+      "disclosure": {
+        "statement": {
+          "v": 1,
+          "kind": "entry",
+          "id": "01JTESTVECTOR0000000000003",
+          "rev": 1,
+          "key": "test-2026r",
+          "tier": "ledger_assured",
+          "source": "IEconService/GetTradeHistory",
+          "fetched_at": 1700399900,
+          "issued_at": 1700400000,
+          "backfilled": false,
+          "n": 8,
+          "root": "307639b4caf0b837e7ada2be26c765872c90aeabbcffb9c5fc132335f6326fd2"
+        },
+        "sig": "df1bf95d3ed2370ccc73f23df65d8fecc4ac429ddd61ca760bab76c9b371088df7a4507b8ea9001f6c46d2abc822d95aeadb3e658c70c25d9991bea8c0776508",
+        "disclosed": [
+          {
+            "label": "trade.time",
+            "value": 1700000000,
+            "salt": "95091f4f36aedc9a9acb4950609a8342b048a5b736d0416e0e9791f768b7bd9b",
+            "index": 3,
+            "path": [
+              "df1643344afe134e05d6526b4d3a1dfea4c42cfd56f67fc1c2463496a6bc31bb",
+              "7fecd1a7e9c65f937227b0e02fa3f83dde1b8d80f7291e78703f28b9ed8320df",
+              "1e97bb6cf9b4f66d04295f5a38b55c2834a19f0e0e4612ad89e6c17694b8e762"
+            ]
+          }
+        ]
+      },
+      "log_index": 7,
+      "expect": "signed after its key's revocation"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "state": "queued",
+  "position": 3,
+  "eta": "2026-11-02T09:16:00Z",
+  "freshness": {
+    "seen_at": "2026-11-02T09:14:05Z",
+    "source": "steam_web_api",
+    "stale_after": "2026-11-02T10:14:05Z",
+    "state": "stale",
+    "checked_at": "2026-11-02T09:14:05Z",
+    "snapshot": 41,
+    "cursor": "c_0000000000123456"
+  }
+}

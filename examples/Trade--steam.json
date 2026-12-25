@@ -1,0 +1,62 @@
+{
+  "ref": "76561190000000002/4000000000000000002",
+  "account": "76561190000000002",
+  "tradeid": "4000000000000000002",
+  "partner": "76561190000000003",
+  "time_init": "2023-11-15T22:13:20Z",
+  "status": 3,
+  "assets_given": [
+    {
+      "appid": 440,
+      "contextid": "2",
+      "assetid": "11000000010",
+      "new_assetid": "12000000010",
+      "classid": "2675",
+      "instanceid": "11040578",
+      "amount": "1",
+      "look": {
+        "defindex": 5021,
+        "quality": 6,
+        "sku": "5021;6",
+        "name": "Mann Co. Supply Crate Key"
+      }
+    },
+    {
+      "appid": 440,
+      "contextid": "2",
+      "assetid": "11000000011",
+      "new_assetid": "12000000011",
+      "classid": "2675",
+      "instanceid": "11040578",
+      "amount": "1",
+      "look": {
+        "defindex": 5021,
+        "quality": 6,
+        "sku": "5021;6"
+      }
+    }
+  ],
+  "assets_received": [
+    {
+      "appid": 440,
+      "contextid": "2",
+      "assetid": "13000000020",
+      "new_assetid": "14000000020",
+      "classid": "901",
+      "instanceid": "902",
+      "amount": "1",
+      "look": {
+        "defindex": 200,
+        "quality": 11,
+        "spells": [
+          "Exorcism"
+        ],
+        "sku": "200;11",
+        "name": "Strange Scattergun"
+      }
+    }
+  ],
+  "source": "steam_web_api",
+  "notary_entry": "01JTESTVECTOR0000000000001",
+  "deal_id": "deal_000123"
+}

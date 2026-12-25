@@ -1,0 +1,18 @@
+{
+  "kind": "ownership_change",
+  "members": [
+    {
+      "steamid": "76561190000000006",
+      "role": "account"
+    },
+    {
+      "steamid": "76561190000000005",
+      "role": "new_owner"
+    }
+  ],
+  "valid_from": "2026-05-04",
+  "evidence": [
+    "https://steamcommunity.com/profiles/76561190000000006"
+  ],
+  "note": "profile renamed and moved to the new owner's group on this day"
+}

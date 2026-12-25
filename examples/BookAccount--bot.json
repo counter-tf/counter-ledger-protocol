@@ -1,0 +1,20 @@
+{
+  "steamid": "76561190000000004",
+  "label": "bot 1",
+  "role": "bot",
+  "verified": true,
+  "control": "steam_session",
+  "added_at": "2026-10-01T00:00:00Z",
+  "coverage": {
+    "trades": {
+      "from": "2019-01-01T00:00:00Z",
+      "through": "2026-11-02T06:00:00Z",
+      "last_ok_at": "2026-11-02T06:00:00Z",
+      "state": "ok"
+    },
+    "inventory": {
+      "through": "2026-11-02T09:14:05Z",
+      "state": "ok"
+    }
+  }
+}
